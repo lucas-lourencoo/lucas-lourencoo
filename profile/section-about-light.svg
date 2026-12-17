@@ -1,7 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 456 30" width="456" height="30" role="img">
 <title>About: whoami</title>
-<style>@media (prefers-reduced-motion: no-preference) {.cursor{animation:blink 1.2s steps(1) infinite}}
-@keyframes blink{50%{opacity:0}}</style>
-<text x="0" y="21" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="18" textLength="270.9" xml:space="preserve"><tspan fill="#5153c8">01 </tspan><tspan fill="#4f7010">lucas@github</tspan><tspan fill="#5f5e66">:</tspan><tspan fill="#5153c8">~</tspan><tspan fill="#5f5e66">$ </tspan><tspan fill="#151518" font-weight="700">whoami</tspan></text>
-<rect class="cursor" x="275.9" y="5" width="9" height="20" rx="1" fill="#b4ea4c"/>
+<text x="0" y="21" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="18" textLength="205.9" xml:space="preserve"><tspan fill="#5f5e66" font-weight="400">01 </tspan><tspan fill="#4f7010" font-weight="600">lucas</tspan><tspan fill="#5f5e66" font-weight="400">@</tspan><tspan fill="#1f7a73" font-weight="400">github</tspan><tspan fill="#5f5e66" font-weight="400">:</tspan><tspan fill="#5153c8" font-weight="400">~</tspan><tspan fill="#8f6108" font-weight="400">$ </tspan></text><style>@media (prefers-reduced-motion: no-preference) {.typed{animation:type 0.36s steps(6) 0.5s both}.cursor{animation:move 0.36s steps(6) 0.5s both,blink 1.2s steps(1) 1.16s infinite}}
+@keyframes type{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% 0 -20% 0)}}@keyframes move{from{transform:translateX(-65.0px)}}@keyframes blink{60%{opacity:0}}</style><text class="typed" x="205.9" y="21" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="18" textLength="65.0" xml:space="preserve"><tspan fill="#151518" font-weight="700">whoami</tspan></text><rect class="cursor" x="274.9" y="5.2" width="9.0" height="19.8" rx="1" fill="#b4ea4c"/>
 </svg>

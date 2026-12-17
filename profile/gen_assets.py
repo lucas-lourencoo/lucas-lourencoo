@@ -3,7 +3,7 @@
 Usage: python profile/gen_assets.py
 """
 import art
-from theme import GUTTER, MONO, RADIUS, mix, motion, panel, save, staged, text, wrap
+from theme import GUTTER, MONO, RADIUS, mix, motion, panel, save, staged, text, typed, wrap
 
 IMPACT = [
     ("interviews", "lime", "2,500+", "interviews run by Gloria, 100+ more each week"),
@@ -32,15 +32,17 @@ PROJECTS = [
      "Next.js · Supabase", "Private"),
 ]
 
+# Commands split the way a shell highlights them: (content, token).
 SECTIONS = [
-    ("about", "About", "whoami"),
-    ("impact", "Impact", "cat impact.log"),
-    ("projects", "Projects", "ls projects/"),
-    ("progress", "In progress", "git branch --list wip"),
-    ("stack", "Stack", "cat stack.json"),
-    ("activity", "Activity", "git log --stat"),
-    ("contact", "Contact", "./contact.sh"),
+    ("about", "About", [("whoami", "command")]),
+    ("impact", "Impact", [("cat", "command"), (" impact.log", "string")]),
+    ("projects", "Projects", [("ls", "command"), (" projects/", "path")]),
+    ("progress", "In progress", [("git", "command"), (" branch", "host"), (" --list", "flag"), (" wip", "string")]),
+    ("stack", "Stack", [("cat", "command"), (" stack.json", "string")]),
+    ("activity", "Activity", [("git", "command"), (" log", "host"), (" --stat", "flag")]),
+    ("contact", "Contact", [("./", "muted"), ("contact.sh", "user")]),
 ]
+PROMPT = [("lucas", "user"), ("@", "muted"), ("github", "host"), (":", "muted"), ("~", "path"), ("$ ", "string")]
 
 # Campo Grande in the portfolio's colours: night in the dark theme, day in the light one.
 SCENE = {
@@ -70,7 +72,7 @@ def banner():
     width, height = 880, 280
 
     style = motion(
-        ".in{animation:rise 900ms cubic-bezier(0.23,1,0.32,1) both} .name{--y:14px} .role{--y:8px;animation-delay:110ms}"
+        ".in{animation:rise 900ms cubic-bezier(0.23,1,0.32,1) both} .name{--y:14px}"
         ".sun{--y:70px;animation-duration:1800ms} .far{--y:26px;animation-delay:60ms} .mid{--y:36px;animation-delay:110ms}"
         ".near{--y:46px;animation-delay:150ms}"
         ".fly{animation:fly 30s linear infinite} .flap{animation:flap .62s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}"
@@ -108,7 +110,8 @@ def banner():
             *(f'<ellipse class="petal" style="animation-delay:{delay}s" cx="{x}" cy="{y}" rx="3.4" ry="2.2" fill="{t["accent"]}"/>' for x, y, delay in petals),
             "</g>",
             f'<g class="in name">{text(40, 118, "Lucas Lourenço", 56, c["text"], weight=700, spacing="-1.4")}</g>',
-            f'<g class="in role">{text(42, 154, "Software engineer. Full stack and AI agents.", 20, c["sub"], weight=500)}</g>',
+typed(42, 152, [("Software engineer.", c["text"], 600), (" Full stack and AI agents.", c["sub"], 400)],
+                  16, t["accent"], delay=.7, pace=.04),
             "</g>",
             f'<rect x=".5" y=".5" width="{width - 1}" height="{height - 1}" rx="{RADIUS}" fill="none" stroke="{c["edge"]}"/>',
         ])
@@ -118,24 +121,22 @@ def banner():
 
 def section(index, slug, name, command):
     """Section heading drawn as a shell prompt. It is narrow on purpose: the README
-    places it inside an <h2>, so it stays readable on phones and GitHub adds the rule."""
+    places it inside an <h2>, so it stays readable on phones and GitHub adds the rule.
+    The prompt is there from the start and only the command is typed."""
     width, height, size = 456, 30, 18
-    advance = size * .602  # monospace advance width in SF Mono, Menlo and Consolas, roughly
-    number = f"{index:02d} "
-    prompt = [(number, "violet"), ("lucas@github", "lime"), (":", None), ("~", "violet"), ("$ ", None)]
+    prompt = [(f"{index:02d} ", "muted"), *PROMPT]
+    prompt_width = sum(len(content) for content, _ in prompt) * size * .602
 
     def draw(t):
-        spans = "".join(f'<tspan fill="{t[color][0] if color else t["muted"]}">{part}</tspan>' for part, color in prompt)
-        length = (sum(len(part) for part, _ in prompt) + len(command)) * advance
-        return "\n".join([
-            motion(".cursor{animation:blink 1.2s steps(1) infinite}", "@keyframes blink{50%{opacity:0}}"),
-            # textLength pins the width, so the cursor lands right after the command in any font.
-            f'<text x="0" y="21" font-family="{MONO}" font-size="{size}" textLength="{length:.1f}" xml:space="preserve">'
-            f'{spans}<tspan fill="{t["text"]}" font-weight="700">{command}</tspan></text>',
-            f'<rect class="cursor" x="{length + 5:.1f}" y="5" width="9" height="20" rx="1" fill="{t["accent"]}"/>',
-        ])
+        colors = {"user": t["lime"][0], "path": t["violet"][0], "command": t["text"], "muted": t["muted"],
+                  "host": t["host"], "string": t["string"], "flag": t["flag"]}
+        spans = "".join(f'<tspan fill="{colors[token]}" font-weight="{600 if token == "user" else 400}">{content}</tspan>'
+                        for content, token in prompt)
+        parts = [(content, colors[token], 700 if token in ("command", "user") else 400) for content, token in command]
+        return (f'<text x="0" y="21" font-family="{MONO}" font-size="{size}" textLength="{prompt_width:.1f}" '
+                f'xml:space="preserve">{spans}</text>' + typed(round(prompt_width, 1), 21, parts, size, t["accent"], every=None if index == 1 else 12))
 
-    save(f"section-{slug}", width, height, f"{name}: {command}", draw)
+    save(f"section-{slug}", width, height, f"{name}: {''.join(content for content, _ in command)}", draw)
 
 
 def impact_figure(slug, ink, tint):

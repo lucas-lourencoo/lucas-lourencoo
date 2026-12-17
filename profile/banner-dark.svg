@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 280" width="880" height="280" role="img">
 <title>Lucas Lourenço, software engineer. Full stack and AI agents.</title>
-<style>@media (prefers-reduced-motion: no-preference) {.in{animation:rise 900ms cubic-bezier(0.23,1,0.32,1) both} .name{--y:14px} .role{--y:8px;animation-delay:110ms}.sun{--y:70px;animation-duration:1800ms} .far{--y:26px;animation-delay:60ms} .mid{--y:36px;animation-delay:110ms}.near{--y:46px;animation-delay:150ms}.fly{animation:fly 30s linear infinite} .flap{animation:flap .62s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}.crown{animation:sway 5s ease-in-out infinite alternate;transform-origin:736px 232px}.petal{animation:fall 8s linear infinite both}}
+<style>@media (prefers-reduced-motion: no-preference) {.in{animation:rise 900ms cubic-bezier(0.23,1,0.32,1) both} .name{--y:14px}.sun{--y:70px;animation-duration:1800ms} .far{--y:26px;animation-delay:60ms} .mid{--y:36px;animation-delay:110ms}.near{--y:46px;animation-delay:150ms}.fly{animation:fly 30s linear infinite} .flap{animation:flap .62s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}.crown{animation:sway 5s ease-in-out infinite alternate;transform-origin:736px 232px}.petal{animation:fall 8s linear infinite both}}
 @keyframes rise{from{opacity:0;transform:translateY(var(--y))}}@keyframes fly{from{transform:translate(-800px,6px)}50%{transform:translate(-190px,-8px)}to{transform:translate(500px,8px)}}@keyframes flap{from{transform:scaleY(1)}to{transform:scaleY(-.45)}}@keyframes sway{from{transform:rotate(-.8deg)}to{transform:rotate(.8deg)}}@keyframes fall{0%{opacity:0;transform:none}10%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translate(-46px,96px) rotate(200deg)}}</style>
 <clipPath id="frame"><rect width="880" height="280" rx="10"/></clipPath>
 <g clip-path="url(#frame)">
@@ -34,7 +34,8 @@
 <ellipse class="petal" style="animation-delay:-5.1s" cx="714" cy="144" rx="3.4" ry="2.2" fill="#c7ff5e"/>
 </g>
 <g class="in name"><text x="40" y="118" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="56" font-weight="700" fill="#f2f1ed" text-anchor="start" letter-spacing="-1.4" xml:space="preserve">Lucas Lourenço</text></g>
-<g class="in role"><text x="42" y="154" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" font-weight="500" fill="#c8c6cd" text-anchor="start" xml:space="preserve">Software engineer. Full stack and AI agents.</text></g>
+<style>@media (prefers-reduced-motion: no-preference) {.typed{animation:type 1.76s steps(44) 0.7s both}.cursor{animation:move 1.76s steps(44) 0.7s both,blink 1.2s steps(1) 2.76s infinite}}
+@keyframes type{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% 0 -20% 0)}}@keyframes move{from{transform:translateX(-423.8px)}}@keyframes blink{60%{opacity:0}}</style><text class="typed" x="42" y="152" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="16" textLength="423.8" xml:space="preserve"><tspan fill="#f2f1ed" font-weight="600">Software engineer.</tspan><tspan fill="#c8c6cd" font-weight="400"> Full stack and AI agents.</tspan></text><rect class="cursor" x="469.8" y="137.9" width="8.0" height="17.6" rx="1" fill="#c7ff5e"/>
 </g>
 <rect x=".5" y=".5" width="879" height="279" rx="10" fill="none" stroke="#29292f"/>
 </svg>
