@@ -24,7 +24,7 @@ BLEED = 40  # extra picture on every side, so layers can drift without showing a
 CANVAS = (WIDTH + BLEED * 2, HEIGHT + BLEED * 2)
 LENS, SENSOR = 50, 36
 EYE = 2.0
-FLAP_FRAMES = 12
+FLAP_FRAMES = 16
 
 PALETTE = {
     # Dusk: the sun sits behind the hills and the sky fills the shadows with violet.
@@ -296,63 +296,182 @@ def tree(colours, hill):
 
 # --- macaw -------------------------------------------------------------------
 
+# Profile of the body from tail to beak: x, centre height, reach up, reach down, half width.
+BODY = [(-.34, -.012, .012, .012, .02), (-.24, -.006, .040, .036, .046), (-.12, 0, .064, .070, .068), (.02, 0, .080, .094, .086),
+        (.14, .004, .074, .088, .080), (.215, .016, .064, .070, .066), (.27, .030, .070, .066, .066), (.32, .034, .070, .066, .064),
+        (.365, .030, .052, .056, .050), (.392, .022, .026, .034, .030), (.40, .018, .004, .006, .006)]
+PLUMAGE = {"back": "#1f8fc6", "nape": "#2aa3c9", "crown": "#5f9a3a", "gold": "#ffb31a", "vent": "#2b86b8", "face": "#f6f1e6", "ink": "#17181d",
+           "primary": "#1b56a8", "secondary": "#1f74bd", "covert": "#2b9fd2", "under": "#e6a526", "lining": "#ffb92e"}
+
+
+def painted(name, roughness=.6):
+    """Material that reads one colour for the top of a feather and another for its underside."""
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    nodes, links = mat.node_tree.nodes, mat.node_tree.links
+    surface = nodes["Principled BSDF"]
+    surface.inputs["Roughness"].default_value = roughness
+    surface.inputs["Specular IOR Level"].default_value = .2
+    blend = nodes.new("ShaderNodeMix")
+    blend.data_type = "RGBA"
+    links.new(nodes.new("ShaderNodeNewGeometry").outputs["Backfacing"], blend.inputs["Factor"])
+    for socket, attribute in (("A", "top"), ("B", "under")):
+        source = nodes.new("ShaderNodeVertexColor")
+        source.layer_name = attribute
+        links.new(source.outputs["Color"], blend.inputs[socket])
+    links.new(blend.outputs["Result"], surface.inputs["Base Color"])
+    links.new(blend.outputs["Result"], surface.inputs["Emission Color"])
+    surface.inputs["Emission Strength"].default_value = .08
+    return mat
+
+
+def paint(obj, top, under=None):
+    for name, colours in (("top", top), ("under", under or top)):
+        layer = obj.data.color_attributes.new(name, "FLOAT_COLOR", "POINT")
+        layer.data.foreach_set("color", np.array([linear(c) for c in colours], dtype=np.float32).ravel())
+
+
+class Plumes:
+    """Flat feathers kept in wing space: out along the arm, back along the chord, and layer height."""
+    ROWS, COLUMNS = 12, 5
+
+    def __init__(self):
+        self.points, self.faces, self.top, self.under = [], [], [], []
+
+    def add(self, root, angle, length, width, height, top, under, tip=None):
+        start, (out, back) = len(self.points), root
+        along, across = (math.sin(angle), math.cos(angle)), (math.cos(angle), -math.sin(angle))
+        for r in range(self.ROWS):
+            t = r / (self.ROWS - 1)
+            half = width / 2 * (.55 + .45 * min(1, t * 3)) * math.sqrt(max(0, 1 - max(0, (t - .72) / .28) ** 2.2)) + .0006
+            for c in range(self.COLUMNS):
+                k = c / (self.COLUMNS - 1) * 2 - 1
+                self.points.append((out + along[0] * length * t + across[0] * half * k, back + along[1] * length * t + across[1] * half * k,
+                                    height + .006 * (1 - k * k) * (1 - t) - .010 * t))
+                self.top.append(tip if tip and t > .8 else top)
+                self.under.append(under)
+        for r in range(self.ROWS - 1):
+            for c in range(self.COLUMNS - 1):
+                a = start + r * self.COLUMNS + c
+                self.faces.append((a, a + self.COLUMNS, a + self.COLUMNS + 1, a + 1))
+
+
+def wing_plumes():
+    """Ten long primaries spread like fingers, then secondaries, then rows of coverts."""
+    c, wing = PLUMAGE, Plumes()
+    for i in range(10):
+        t = i / 9
+        wing.add((.24 + .13 * t, .050 - .030 * t), math.radians(14 + 66 * t ** .9), .30 + .15 * math.sin(math.pi * .62 * t) ** 1.2, .052 - .012 * t,
+                 -.0016 * i, c["primary"], c["under"], "#153f86")
+    for i in range(10):
+        t = i / 9
+        wing.add((.02 + .22 * t, .060), math.radians(-4 + 16 * t), .235 + .03 * t, .046, .0016 * (10 - i), c["secondary"], c["under"])
+    for row, (count, length, back, lift, colour) in enumerate(((13, .135, .035, .020, c["back"]), (14, .085, .012, .028, c["covert"]))):
+        for i in range(count):
+            t = i / (count - 1)
+            wing.add((.01 + .37 * t, back), math.radians(-2 + 46 * t ** 1.6), length * (1 - .2 * t), .042, lift + .0012 * (count - i), colour, c["lining"])
+            # The lining covers the bones from below.
+            wing.add((.01 + .37 * t, back), math.radians(-2 + 46 * t ** 1.6), length * (1.05 - .2 * t), .044, -lift - .0012 * i, colour, c["lining"])
+    return wing
+
+
 def macaw():
-    """Blue-and-yellow macaw flying to the right, built around the origin, one unit long."""
-    blue = material("blue", "#2f7fb5", second="#4da0d0", scale=6, roughness=.6)
-    gold = material("gold", "#f0ad2c", roughness=.6)
-    ink = material("ink", "#1b1c22", roughness=.35)
-    white = material("white", "#f3eee2", roughness=.6)
+    """Blue-and-yellow macaw in flight, heading to +x and built around the origin."""
+    c = PLUMAGE
+    feather = painted("feather")
+    horn = material("horn", "#15161b", roughness=.32)
     parts = []
-    ball, faces = icosphere(4)
 
-    def blob(name, centre, size, mat, pitch=0.0):
-        obj = scatter(name, (ball, faces), [Matrix.LocRotScale(Vector(centre), Euler((0, pitch, 0)), Vector(size))], mat)
-        parts.append(obj)
-        return obj
+    # Body, neck and head are one surface, so the outline has no seams. Colour is painted by position.
+    profile = np.array(BODY)
+    xs = np.linspace(BODY[0][0], BODY[-1][0], 190)
+    shape = np.stack([np.interp(xs, profile[:, 0], profile[:, i]) for i in range(1, 5)], axis=1)
+    for _ in range(3):
+        shape[2:-2] = (shape[:-4] + shape[1:-3] + shape[2:-2] + shape[3:-1] + shape[4:]) / 5
+    around = 112
 
-    blob("body", (0, 0, 0), (.27, .085, .085), blue, .06)
-    blob("belly", (.015, 0, -.022), (.245, .078, .076), gold, .06)
-    blob("head", (.27, 0, .03), (.088, .07, .074), blue)
-    blob("throat", (.262, 0, .004), (.07, .062, .058), gold)
-    for side in (-1, 1):
-        blob("cheek", (.297, side * .038, .026), (.036, .03, .032), white)
-        blob("eye", (.302, side * .066, .036), (.009, .006, .009), ink)
-    beak = [((.335, 0, .04), .034), ((.376, 0, .026), .026), ((.388, 0, -.012), .006)]
-    parts.append(tube("beak", [beak], ink))
-    # Long tail: overlapping flat feathers that taper to a point.
-    for i, (length, spread, lift) in enumerate(((.62, 0, .004), (.52, .02, 0), (.52, -.02, 0), (.4, .036, -.004), (.4, -.036, -.004))):
-        blob(f"tail{i}", (-.22 - length / 2, spread, -.02 + lift), (length / 2, .02, .007), blue, .05)
-        blob(f"undertail{i}", (-.22 - length / 2 + .02, spread, -.027 + lift), (length / 2 * .94, .017, .006), gold, .05)
+    def surface(x, angle, swell=1.0):
+        middle, up, down, wide = (np.interp(x, xs, shape[:, i]) for i in range(4))
+        return (x, wide * math.cos(angle) * swell, middle + (up if math.sin(angle) > 0 else down) * math.sin(angle) * swell)
 
+    def plumage(x, h):
+        """h runs from -1 under the body to 1 on top."""
+        if x > .262:
+            face = ((x - .335) / .056) ** 2 + ((h + .02) / .62) ** 2 < 1
+            if face:
+                # Rows of tiny feathers draw dark lines across the bare skin.
+                return "#4a4a50" if h > -.1 and x < .352 and math.sin(h * 34) > .86 else c["face"]
+            if h < -.34 and x > .272 or (x < .292 and -.95 < h < -.05 and x > .268):
+                return c["ink"]
+            if h > .3:
+                return c["crown"] if x > .315 else c["nape"]
+            return c["gold"]
+        if x < -.17:
+            return c["vent"]
+        edge = .02 + .5 * min(1, max(0, (x - .06) / .15))
+        return c["gold"] if h < edge else (c["nape"] if x > .16 else c["back"])
+
+    verts, colours = [], []
+    for x in xs:
+        for a in range(around):
+            angle = a / around * math.tau
+            verts.append(surface(x, angle))
+            colours.append(plumage(x, math.sin(angle)))
+    faces = [(r * around + a, r * around + (a + 1) % around, (r + 1) * around + (a + 1) % around, (r + 1) * around + a)
+             for r in range(len(xs) - 1) for a in range(around)]
+    body = add_mesh("body", verts, faces, feather)
+    paint(body, colours)
+    parts.append(body)
+
+    # A heavy hooked beak. The upper half is deep at the base and curls over the lower one.
+    upper = tube("beak", [[((.365, 0, .040), .040), ((.405, 0, .036), .040), ((.440, 0, .010), .030), ((.452, 0, -.030), .016), ((.442, 0, -.062), .003)]], horn)
+    lower = tube("jaw", [[((.362, 0, -.008), .032), ((.398, 0, -.022), .027), ((.424, 0, -.032), .012)]], horn)
+    for half in (upper, lower):
+        half.scale.y = .72
+        parts.append(half)
+
+    ball = icosphere(3)
+    iris, pupil = material("iris", "#f2dc7a", roughness=.3), material("pupil", "#0c0c10", roughness=.15)
+    for side in (0, math.pi):
+        angle = math.radians(24) if side == 0 else math.pi - math.radians(24)
+        for name, mat, size, swell in (("iris", iris, .0125, .97), ("pupil", pupil, .0075, 1.10)):
+            parts.append(scatter(name, ball, [Matrix.LocRotScale(Vector(surface(.333, angle, swell)), None, Vector((size, size * .7, size)))], mat))
+
+    # The tail is longer than the body and steps down to one central point.
+    tail = Plumes()
+    for i, (spread, length) in enumerate(((5.5, .34), (4.2, .46), (3.0, .58), (1.8, .70), (.6, .80))):
+        for side in (-1, 1):
+            tail.add((side * .007 * (5 - i), 0), math.radians(side * spread), length, .050, .0022 * i, c["primary"] if i < 3 else c["secondary"], c["under"])
+    fan = add_mesh("tail", [(-.20 - back, out, .004 + height - .10 * back) for out, back, height in tail.points], [f[::-1] for f in tail.faces], feather)
+    paint(fan, tail.top, tail.under)
+    parts.append(fan)
+
+    plumes = wing_plumes()
+    rest = np.array(plumes.points)
     wings = []
     for side in (-1, 1):
-        for name, mat, offset in (("upper", blue, .004), ("under", gold, -.004)):
-            wing = add_mesh(f"{name}{side}", [(0, 0, 0)] * (25 * 13), [
-                (r * 13 + c, r * 13 + c + 1, (r + 1) * 13 + c + 1, (r + 1) * 13 + c) for r in range(24) for c in range(12)], mat)
-            wings.append((wing, side, offset))
-            parts.append(wing)
+        order = plumes.faces if side < 0 else [f[::-1] for f in plumes.faces]
+        wing = add_mesh(f"wing{side}", rest, order, feather)
+        paint(wing, plumes.top, plumes.under)
+        wings.append((wing, side))
+        parts.append(wing)
 
     def pose(phase):
-        """Bend the wings. The outer half trails the inner half, as in real flight."""
+        """Beat the wings. The hand trails the arm, so the tips lag and the wing bends."""
         beat = math.sin(phase)
-        inner, outer = math.radians(18 + 42 * beat), math.radians(8 + 58 * math.sin(phase - .75))
-        for wing, side, offset in wings:
-            points = []
-            for r in range(25):
-                s = r / 24
-                span = .62 * s
-                reach = min(span, .26)
-                beyond = max(span - .26, 0)
-                out = reach * math.cos(inner) + beyond * math.cos(outer)
-                up = reach * math.sin(inner) + beyond * math.sin(outer)
-                chord = (.24 - .05 * s) * (1 - max(0, s - .62) ** 1.6 * 2.6)
-                lead = .12 + .05 * math.sin(s * 2.4) - .16 * s ** 2.2
-                for c in range(13):
-                    k = c / 12
-                    feather = .018 * abs(math.sin(s * 22)) * k ** 3 * (1 if s > .3 else .4)
-                    camber = .03 * math.sin(k * math.pi) * (1 - s * .6)
-                    points.append((lead - chord * k + feather, side * (.05 + out), .03 + up + camber + offset - .03 * k * s))
-            wing.data.vertices.foreach_set("co", np.array(points).ravel())
+        arm, hand = math.radians(14 + 38 * beat), math.radians(10 + 54 * math.sin(phase - .7))
+        steps = np.linspace(0, 1, 200)
+        ease = np.clip((steps - .08) / .26, 0, 1)
+        bend = arm + (hand - arm) * ease * ease * (3 - 2 * ease)
+        reach = np.concatenate([[0], np.cumsum(np.cos(bend[:-1]) * np.diff(steps))])
+        climb = np.concatenate([[0], np.cumsum(np.sin(bend[:-1]) * np.diff(steps))])
+        out, back, height = rest.T
+        angle = np.interp(out, steps, bend)
+        for wing, side in wings:
+            x = .165 - back + .02 * beat * out
+            y = side * (.045 + np.interp(out, steps, reach) - height * np.sin(angle))
+            z = .042 + np.interp(out, steps, climb) + height * np.cos(angle) - .12 * back
+            wing.data.vertices.foreach_set("co", np.stack([x, y, z], axis=1).astype(np.float32).ravel())
             wing.data.update()
         # The body dips as the wings push down.
         return -.03 * beat
@@ -484,18 +603,24 @@ def birds(theme, draft):
     colours = PALETTE[theme]
     scene = reset(draft)
     light(scene, colours, (-.3, -.85, -.35))
-    camera(scene, (200, 200), (0, -10, 0), type="ORTHO", ortho_scale=1.5)
+    for direction, energy in (((.2, .9, .45), 1.1), ((.5, .8, -.5), .9)):
+        lamp = bpy.data.lights.new("bounce", "SUN")  # keeps the gold underside bright against the sky
+        lamp.energy, lamp.angle = energy, math.radians(40)
+        obj = bpy.data.objects.new("bounce", lamp)
+        obj.rotation_euler = Vector(direction).to_track_quat("-Z", "Y").to_euler()
+        scene.collection.objects.link(obj)
+    camera(scene, (280, 280), (0, -10, 0), type="ORTHO", ortho_scale=1.9)
     parts, pose = macaw()
     root = bpy.data.objects.new("macaw", None)
     scene.collection.objects.link(root)
     for part in parts:
         part.parent = root
-    # Seen a little from below and from the front, which shows both wing surfaces.
-    root.rotation_euler = (math.radians(-16), math.radians(-7), math.radians(-24))
+    # Turned towards the viewer and banked, so the face, the gold breast and the blue back all show.
+    root.rotation_euler = (math.radians(20), math.radians(-6), math.radians(-24))
     # One wing beat as a strip of frames. It opens on raised wings, the pose shown without motion.
     strip = []
     for frame in range(FLAP_FRAMES):
-        root.location = (.1, 0, pose((frame / FLAP_FRAMES + .25) * math.tau))
+        root.location = (.24, 0, pose((frame / FLAP_FRAMES + .25) * math.tau))
         strip.append(shoot(scene))
     store(f"{theme}-macaw", np.concatenate(strip, axis=1))
 

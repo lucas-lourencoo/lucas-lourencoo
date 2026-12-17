@@ -83,7 +83,7 @@ def embed(name):
 def banner():
     """3D landscape rendered by scene.py. Its layers drift at different speeds, like a slow camera move."""
     width, height = 880, 280
-    frames, cell = 12, 200
+    frames, cell = 16, 280
 
     style = motion(
         ".in{animation:rise 900ms cubic-bezier(0.23,1,0.32,1) both} .name{--y:14px} .role{--y:8px;animation-delay:110ms}"
@@ -142,7 +142,7 @@ def banner():
             f'<rect y="112" width="{width}" height="110" fill="url(#mist)"/>',
             f'<g class="in far">{layer("far", 2)}</g>',
             f'<g class="in mid">{layer("mid", 4)}</g>',
-            macaw(452, -2, 92, -17, .96), macaw(404, 22, 70, -16.6, .84),
+            macaw(446, -10, 126, -17, 1.04), macaw(372, 20, 96, -16.6, .92),
             f'<g class="in near">{layer("near", 7)}</g>',
             f'<g class="in front">{layer("ground", 12, tree + falling)}</g>',
             f'<g class="in name">{text(40, 118, "Lucas Lourenço", 56, c["text"], weight=700, spacing="-1.4")}</g>',
