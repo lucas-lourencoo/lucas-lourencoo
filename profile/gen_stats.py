@@ -13,9 +13,10 @@ import sys
 import urllib.request
 from datetime import date, datetime, timezone
 
-from theme import GUTTER, mix, panel, save, text
+from theme import GUTTER, mix, motion, panel, save, text
 
 LANGUAGE_LIMIT = 5
+LANGUAGE_PIGMENTS = ("slate", "sage", "plum", "teal", "clay")
 
 PROFILE_QUERY = """query($login: String!) {
   user(login: $login) {
@@ -149,7 +150,7 @@ def languages_card(data):
             body.append(text(24, y, name, 15, t["muted"]))
             body.append(f'<rect x="{bar_x}" y="{y - 8}" width="{bar_width}" height="6" rx="3" fill="{t["track"]}"/>')
             body.append(f'<rect x="{bar_x}" y="{y - 8}" width="{max(6, bar_width * share / top_share):.1f}" '
-                        f'height="6" rx="3" fill="{t["muted"]}"/>')
+                        f'height="6" rx="3" fill="{t[LANGUAGE_PIGMENTS[i]][0]}"/>')
             body.append(text(width - 24, y, f"{share:.1%}", 15, t["text"], weight=600, anchor="end"))
         return "\n".join(body)
 
@@ -164,8 +165,12 @@ def heatmap(data):
     width, height = 828, 208
 
     def draw(t):
-        shades = [t["track"], *(mix(t["track"], t["accent"], amount) for amount in (.35, .58, .8, 1))]
+        shades = [t["track"], *(mix(t["track"], t["sage"][0], amount) for amount in (.35, .58, .8, 1))]
+        # A slow breeze crosses the year from left to right.
+        delays = "".join(f".w{i}{{animation-delay:{i * .045:.3f}s}}" for i in range(len(weeks)))
         body = [
+            motion(".w{animation:breeze 8s ease-in-out infinite}" + delays,
+                   "@keyframes breeze{0%,14%,100%{opacity:1;transform:none}7%{opacity:.55;transform:translateY(-3px)}}"),
             panel(width, height, t),
             text(24, 40, f'{data["last_year"]:,} contributions in the last 12 months', 16, t["text"], weight=600),
         ]
@@ -179,10 +184,12 @@ def heatmap(data):
                     body.append(text(x, top - 12, first.strftime("%b"), 14, t["muted"]))
                     label_x = x
                 month = first.month
+            body.append(f'<g class="w w{index}">')
             for day in week["contributionDays"]:
                 shade = shades[LEVELS.index(day["contributionLevel"])]
                 body.append(f'<rect x="{x}" y="{top + day["weekday"] * pitch}" width="{cell}" height="{cell}" '
                             f'rx="2.5" fill="{shade}"/>')
+            body.append("</g>")
         return "\n".join(body)
 
     save("stats-heatmap", width, height + GUTTER,

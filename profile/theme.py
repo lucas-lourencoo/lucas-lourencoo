@@ -1,7 +1,8 @@
 """Design tokens and SVG helpers shared by the profile generators.
 
-Every asset is rendered twice, once per GitHub theme. Colour is reserved for
-activity data; everything else is neutral.
+Every asset is rendered twice, once per GitHub theme. Text and outlines are
+neutral. Colour comes from six earthy pigments, each with a foreground and a
+quiet tint to sit on.
 """
 from html import escape
 from pathlib import Path
@@ -14,14 +15,28 @@ THEMES = {
         "muted": "#a1a09a",
         "line": "#30343a",
         "track": "#20242a",
-        "accent": "#8fa88a",
+        "paper": "#f1e9dc",
+        "gold": "#d3a954",
+        "clay": ("#d98b6c", "#35241e"),
+        "ochre": ("#d3a954", "#322a1a"),
+        "sage": ("#93b88b", "#212d21"),
+        "slate": ("#8fb0cf", "#1e2a37"),
+        "plum": ("#c096b5", "#30232e"),
+        "teal": ("#7fb3ac", "#1a2c2b"),
     },
     "light": {
         "text": "#1c1c1a",
         "muted": "#63625c",
         "line": "#dedfe0",
         "track": "#ebecec",
-        "accent": "#5c7a58",
+        "paper": "#fffdf8",
+        "gold": "#dda63a",  # fills only, too light for text
+        "clay": ("#b4573a", "#f6e2d7"),
+        "ochre": ("#96680f", "#f7eac9"),
+        "sage": ("#4a7a48", "#e0ecdb"),
+        "slate": ("#41678c", "#dce7f1"),
+        "plum": ("#7d4f73", "#f0e1ec"),
+        "teal": ("#33736e", "#d8ebe7"),
     },
 }
 
@@ -50,6 +65,27 @@ def panel(width, height, theme, x=0, y=0):
         f'<rect x="{x + .5}" y="{y + .5}" width="{width - 1}" height="{height - 1}" rx="{RADIUS}" '
         f'fill="none" stroke="{theme["line"]}"/>'
     )
+
+
+def motion(rules, keyframes):
+    """Scope animation to readers who allow it. The resting state drawn in the SVG
+    is always the finished picture, so nothing is lost without motion."""
+    return (f"<style>@media (prefers-reduced-motion: no-preference) {{{rules}}}\n{keyframes}</style>")
+
+
+def staged(name, starts, seconds, hidden, leave=80):
+    """Looping group: items enter one after another and all leave together.
+
+    Each item gets its own keyframes on one shared clock. Using animation-delay
+    instead would stagger the exit too. starts and leave are cycle percentages.
+    """
+    rules = f".{name}{{animation:{seconds}s cubic-bezier(0.23, 1, 0.32, 1) infinite}}"
+    frames = ""
+    for i, start in enumerate(starts):
+        rules += f".{name}{i}{{animation-name:{name}{i}}}"
+        frames += (f"@keyframes {name}{i}{{0%,{start:.1f}%{{opacity:0;transform:{hidden}}}"
+                   f"{start + 7:.1f}%,{leave}%{{opacity:1;transform:none}}{leave + 5}%,100%{{opacity:0;transform:none}}}}")
+    return rules, frames
 
 
 def wrap(content, limit):

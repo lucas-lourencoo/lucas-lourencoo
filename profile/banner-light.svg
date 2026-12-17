@@ -1,28 +1,39 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 232" width="880" height="232" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 280" width="880" height="280" role="img">
 <title>Lucas Lourenço, software engineer. Full stack and AI agents.</title>
-<style>
-@media (prefers-reduced-motion: no-preference) {
-  .enter { animation: enter 500ms cubic-bezier(0.23, 1, 0.32, 1) both; }
-  .name { --rise: 12px; animation-duration: 600ms; }
-  .role { --rise: 8px; animation-delay: 80ms; }
-  .code { --rise: 6px; animation-delay: 140ms; }
-}
-@keyframes enter { from { opacity: 0; transform: translateY(var(--rise)); } }
-</style>
-<g class="enter name">
-<text x="0" y="108" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="56" font-weight="600" fill="#1c1c1a" text-anchor="start" letter-spacing="-1.4" xml:space="preserve">Lucas Lourenço</text>
+<style>@media (prefers-reduced-motion: no-preference) {.in{animation:rise 900ms cubic-bezier(0.23,1,0.32,1) both} .name{--y:14px} .role{--y:8px;animation-delay:110ms}.sun{--y:70px;animation-duration:1800ms} .far{--y:26px;animation-delay:60ms} .mid{--y:36px;animation-delay:110ms}.near{--y:46px;animation-delay:150ms}.fly{animation:fly 30s linear infinite} .flap{animation:flap .62s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}.crown{animation:sway 5s ease-in-out infinite alternate;transform-origin:736px 232px}.petal{animation:fall 8s linear infinite both}}
+@keyframes rise{from{opacity:0;transform:translateY(var(--y))}}@keyframes fly{from{transform:translate(-800px,6px)}50%{transform:translate(-190px,-8px)}to{transform:translate(500px,8px)}}@keyframes flap{from{transform:scaleY(1)}to{transform:scaleY(-.45)}}@keyframes sway{from{transform:rotate(-.8deg)}to{transform:rotate(.8deg)}}@keyframes fall{0%{opacity:0;transform:none}10%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translate(-46px,96px) rotate(200deg)}}</style>
+<clipPath id="frame"><rect width="880" height="280" rx="10"/></clipPath>
+<g clip-path="url(#frame)">
+<rect width="880" height="280" fill="#f6e6c8"/>
+<path d="M0 168 Q220 142 440 160 T880 146 V280 H0Z" fill="#f1d3ab"/>
+<circle class="in sun" cx="572" cy="152" r="54" fill="#e39a6b"/>
+<path class="in far" d="M0 214 C90 196 150 206 230 198 S380 176 470 192 S640 206 720 188 S840 190 880 182 V340 H0Z" fill="#d9a988"/>
+<path class="in mid" d="M0 236 C120 214 240 232 360 222 S560 204 680 220 S820 216 880 208 V340 H0Z" fill="#a9ad80"/>
+<g transform="translate(540 44) scale(1)"><g class="fly" style="animation-duration:30s;animation-delay:-13s"><path class="flap" d="M2 -1 Q0 -18 -12 -27 Q-16 -12 -8 0Z" fill="#345f84"/><path d="M17 -2 Q8 -8 -6 -3 L-36 5 L-6 4 Q10 7 17 -2Z" fill="#3f78a8"/><path d="M14 1 Q6 6 -6 4 L-14 4.6 Q0 1 14 1Z" fill="#e0aa35"/><circle cx="16" cy="-3" r="4.6" fill="#3f78a8"/><path d="M19 -5 Q25 -3 21 3 Q19 1 18 -1Z" fill="#2b2b2e"/><path class="flap" d="M5 0 Q6 -18 -4 -30 Q-13 -15 -7 1Z" fill="#3f78a8"/></g></g>
+<g transform="translate(492 58) scale(0.78)"><g class="fly" style="animation-duration:30s;animation-delay:-12.4s"><path class="flap" d="M2 -1 Q0 -18 -12 -27 Q-16 -12 -8 0Z" fill="#345f84"/><path d="M17 -2 Q8 -8 -6 -3 L-36 5 L-6 4 Q10 7 17 -2Z" fill="#3f78a8"/><path d="M14 1 Q6 6 -6 4 L-14 4.6 Q0 1 14 1Z" fill="#e0aa35"/><circle cx="16" cy="-3" r="4.6" fill="#3f78a8"/><path d="M19 -5 Q25 -3 21 3 Q19 1 18 -1Z" fill="#2b2b2e"/><path class="flap" d="M5 0 Q6 -18 -4 -30 Q-13 -15 -7 1Z" fill="#3f78a8"/></g></g>
+<g class="in near">
+<path d="M0 258 C160 240 300 254 460 246 S740 226 880 238 V340 H0Z" fill="#6f8a5f"/>
+<g class="crown">
+<path d="M728 246 C733 214 731 196 722 178 L704 152 L709 149 L730 172 L733 130 L739 130 L741 174 L764 148 L769 152 L749 182 C743 200 743 220 748 246Z" fill="#5b4334"/>
+<circle cx="736" cy="112" r="34" fill="#e2b23c"/>
+<circle cx="704" cy="128" r="28" fill="#d19a24"/>
+<circle cx="768" cy="126" r="30" fill="#d19a24"/>
+<circle cx="684" cy="146" r="20" fill="#e2b23c"/>
+<circle cx="790" cy="146" r="21" fill="#e2b23c"/>
+<circle cx="722" cy="142" r="27" fill="#efc861"/>
+<circle cx="754" cy="146" r="26" fill="#e2b23c"/>
+<circle cx="742" cy="92" r="22" fill="#efc861"/>
+<circle cx="712" cy="106" r="19" fill="#e2b23c"/>
+<circle cx="766" cy="102" r="19" fill="#efc861"/>
 </g>
-<g class="enter role">
-<text x="1" y="148" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" font-weight="400" fill="#1c1c1a" text-anchor="start" xml:space="preserve">Software engineer.</text>
-<text x="1" y="176" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" font-weight="400" fill="#63625c" text-anchor="start" xml:space="preserve">Full stack and AI agents.</text>
+<path d="M0 274 C200 260 420 272 600 264 S800 252 880 258 V340 H0Z" fill="#4f6b4a"/>
+<ellipse class="petal" style="animation-delay:0s" cx="700" cy="150" rx="3.4" ry="2.2" fill="#efc861"/>
+<ellipse class="petal" style="animation-delay:-2.1s" cx="728" cy="160" rx="3.4" ry="2.2" fill="#efc861"/>
+<ellipse class="petal" style="animation-delay:-4.3s" cx="760" cy="158" rx="3.4" ry="2.2" fill="#efc861"/>
+<ellipse class="petal" style="animation-delay:-6.2s" cx="784" cy="152" rx="3.4" ry="2.2" fill="#efc861"/>
+<ellipse class="petal" style="animation-delay:-5.1s" cx="714" cy="144" rx="3.4" ry="2.2" fill="#efc861"/>
 </g>
-<g class="enter code">
-<rect x="520.5" y="8.5" width="359" height="215" rx="10" fill="none" stroke="#dedfe0"/>
-<text x="544" y="56" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="14" fill="#63625c" xml:space="preserve">const <tspan fill="#1c1c1a">lucas</tspan> = {</text>
-<text x="544" y="82" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="14" fill="#63625c" xml:space="preserve">  base: <tspan fill="#1c1c1a">&quot;Campo Grande, Brazil&quot;</tspan>,</text>
-<text x="544" y="108" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="14" fill="#63625c" xml:space="preserve">  now: <tspan fill="#1c1c1a">&quot;Full Stack at Connectabil&quot;</tspan>,</text>
-<text x="544" y="134" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="14" fill="#63625c" xml:space="preserve">  focus: <tspan fill="#1c1c1a">[&quot;AI agents&quot;, &quot;RAG&quot;]</tspan>,</text>
-<text x="544" y="160" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="14" fill="#63625c" xml:space="preserve">  speaks: <tspan fill="#1c1c1a">[&quot;pt&quot;, &quot;es&quot;, &quot;en&quot;]</tspan>,</text>
-<text x="544" y="186" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="14" fill="#63625c" xml:space="preserve">};</text>
+<g class="in name"><text x="40" y="118" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="56" font-weight="700" fill="#33261d" text-anchor="start" letter-spacing="-1.4" xml:space="preserve">Lucas Lourenço</text></g>
+<g class="in role"><text x="42" y="154" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" font-weight="500" fill="#6b5040" text-anchor="start" xml:space="preserve">Software engineer. Full stack and AI agents.</text></g>
 </g>
 </svg>
