@@ -142,7 +142,7 @@ def banner():
             f'<rect y="112" width="{width}" height="110" fill="url(#mist)"/>',
             f'<g class="in far">{layer("far", 2)}</g>',
             f'<g class="in mid">{layer("mid", 4)}</g>',
-            macaw(446, -10, 126, -17, 1.04), macaw(372, 20, 96, -16.6, .92),
+            macaw(446, 2, 126, -17, 1.04), macaw(372, 28, 96, -16.6, .92),
             f'<g class="in near">{layer("near", 7)}</g>',
             f'<g class="in front">{layer("ground", 12, tree + falling)}</g>',
             f'<g class="in name">{text(40, 118, "Lucas Lourenço", 56, c["text"], weight=700, spacing="-1.4")}</g>',
