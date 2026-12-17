@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 412 238" width="412" height="238" role="img">
+<title>Languages in public repositories. TypeScript 73.4%, JavaScript 12.1%, CSS 3.6%, PHP 3.4%, SCSS 2.4%</title>
+<rect x="0.5" y="0.5" width="411" height="231" rx="10" fill="none" stroke="#30343a"/>
+<text x="24" y="40" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#ededec" text-anchor="start" xml:space="preserve">Languages</text>
+<text x="388" y="40" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#a1a09a" text-anchor="end" xml:space="preserve">average per public repo</text>
+<text x="24" y="76" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#a1a09a" text-anchor="start" xml:space="preserve">TypeScript</text>
+<rect x="136" y="68" width="188" height="6" rx="3" fill="#20242a"/>
+<rect x="136" y="68" width="188.0" height="6" rx="3" fill="#a1a09a"/>
+<text x="388" y="76" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#ededec" text-anchor="end" xml:space="preserve">73.4%</text>
+<text x="24" y="108" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#a1a09a" text-anchor="start" xml:space="preserve">JavaScript</text>
+<rect x="136" y="100" width="188" height="6" rx="3" fill="#20242a"/>
+<rect x="136" y="100" width="31.0" height="6" rx="3" fill="#a1a09a"/>
+<text x="388" y="108" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#ededec" text-anchor="end" xml:space="preserve">12.1%</text>
+<text x="24" y="140" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#a1a09a" text-anchor="start" xml:space="preserve">CSS</text>
+<rect x="136" y="132" width="188" height="6" rx="3" fill="#20242a"/>
+<rect x="136" y="132" width="9.1" height="6" rx="3" fill="#a1a09a"/>
+<text x="388" y="140" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#ededec" text-anchor="end" xml:space="preserve">3.6%</text>
+<text x="24" y="172" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#a1a09a" text-anchor="start" xml:space="preserve">PHP</text>
+<rect x="136" y="164" width="188" height="6" rx="3" fill="#20242a"/>
+<rect x="136" y="164" width="8.7" height="6" rx="3" fill="#a1a09a"/>
+<text x="388" y="172" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#ededec" text-anchor="end" xml:space="preserve">3.4%</text>
+<text x="24" y="204" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#a1a09a" text-anchor="start" xml:space="preserve">SCSS</text>
+<rect x="136" y="196" width="188" height="6" rx="3" fill="#20242a"/>
+<rect x="136" y="196" width="6.2" height="6" rx="3" fill="#a1a09a"/>
+<text x="388" y="204" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#ededec" text-anchor="end" xml:space="preserve">2.4%</text>
+</svg>

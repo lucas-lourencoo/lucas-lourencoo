@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 412 198" width="412" height="198" role="img">
+<title>Codbar Printer. Reads product and invoice data from Protheus and prints barcode and QR labels. Java · Swing · SQL Server</title>
+<rect x="0.5" y="0.5" width="411" height="191" rx="10" fill="none" stroke="#dedfe0"/>
+<text x="24" y="44" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" font-weight="600" fill="#1c1c1a" text-anchor="start" letter-spacing="-0.2" xml:space="preserve">Codbar Printer</text>
+
+<text x="24" y="74" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#63625c" text-anchor="start" xml:space="preserve">Reads product and invoice data from Protheus and</text>
+<text x="24" y="96" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#63625c" text-anchor="start" xml:space="preserve">prints barcode and QR labels.</text>
+<text x="24" y="168" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#1c1c1a" text-anchor="start" xml:space="preserve">Java · Swing · SQL Server</text>
+</svg>

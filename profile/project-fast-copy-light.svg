@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 412 198" width="412" height="198" role="img">
+<title>Fast Copy. Copies the current tab&#x27;s URL with one shortcut and keeps your last 10. Regex rules trim links per domain. TypeScript · Manifest V3</title>
+<rect x="0.5" y="0.5" width="411" height="191" rx="10" fill="none" stroke="#dedfe0"/>
+<text x="24" y="44" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" font-weight="600" fill="#1c1c1a" text-anchor="start" letter-spacing="-0.2" xml:space="preserve">Fast Copy</text>
+
+<text x="24" y="74" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#63625c" text-anchor="start" xml:space="preserve">Copies the current tab&#x27;s URL with one shortcut</text>
+<text x="24" y="96" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#63625c" text-anchor="start" xml:space="preserve">and keeps your last 10. Regex rules trim links</text>
+<text x="24" y="118" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#63625c" text-anchor="start" xml:space="preserve">per domain.</text>
+<text x="24" y="168" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="14" font-weight="400" fill="#1c1c1a" text-anchor="start" xml:space="preserve">TypeScript · Manifest V3</text>
+</svg>
