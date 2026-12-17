@@ -77,40 +77,45 @@ def motion(rules, keyframes):
     return (f"<style>@media (prefers-reduced-motion: no-preference) {{{rules}}}\n{keyframes}</style>")
 
 
-def typed(x, y, parts, size, cursor, *, delay=.5, pace=.06, every=None):
-    """Monospace text typed one character at a time, with a block cursor.
+def typed(x, y, lines, size, cursor, *, pause=.8, pace=.085, hold=5.0):
+    """Monospace lines typed, held and erased in turn, forever, with a block cursor.
 
-    An SVG animates from page load even while it is off screen, so text further down
-    would finish unseen. Pass every (seconds) to erase and retype it on a cycle.
+    It loops because GitHub keeps images hidden until its own script has run, and an
+    SVG animates even while hidden or off screen, so a single run would go unseen.
 
-    parts is a list of (content, fill, weight). textLength pins the width, so each
+    Each line is a list of (content, fill, weight). textLength pins the width, so each
     step reveals exactly one character whichever monospace font the reader has.
+    Without motion, the first line is shown complete.
     """
-    count = sum(len(content) for content, _, _ in parts)
     advance = size * .602
-    width, seconds = count * advance, count * pace
-    spans = "".join(f'<tspan fill="{fill}" font-weight="{weight}">{escape(content)}</tspan>' for content, fill, weight in parts)
+    counts = [sum(len(content) for content, _, _ in line) for line in lines]
+    total = sum(pause + count * pace + hold + count * .025 for count in counts)
     hidden, shown = "inset(-20% 100% -20% 0)", "inset(-20% 0 -20% 0)"
-    back = f"translateX(-{width:.1f}px)"
-    if every:
-        start, end, erase = delay / every * 100, (delay + seconds) / every * 100, (1 - .4 / every) * 100
 
-        def cycle(name, prop, before, after):
-            step = f"animation-timing-function:steps({count})"
-            return (f"@keyframes {name}{{0%{{{prop}:{before}}}{start:.2f}%{{{prop}:{before};{step}}}"
-                    f"{end:.2f}%{{{prop}:{after}}}{erase:.2f}%{{{prop}:{after};{step}}}100%{{{prop}:{before}}}}}")
+    rules = [f".cursor{{animation:move {total:.2f}s linear infinite,blink 1.1s steps(1) infinite}}"]
+    frames, moves, body, clock = [], ["0%{transform:translateX(0)}"], [], 0.0
+    for i, (line, count) in enumerate(zip(lines, counts)):
+        width = count * advance
+        start = clock + pause
+        end = start + count * pace
+        erase = end + hold
+        clock = erase + count * .025
+        at = [f"{moment / total * 100:.3f}%" for moment in (start, end, erase, clock)]
+        step = f"animation-timing-function:steps({count})"
+        rules.append(f".typed{i}{{opacity:1;animation:type{i} {total:.2f}s linear infinite}}")
+        tail = "" if i == len(lines) - 1 else f"100%{{clip-path:{hidden}}}"
+        frames.append(f"@keyframes type{i}{{0%{{clip-path:{hidden}}}{at[0]}{{clip-path:{hidden};{step}}}{at[1]}{{clip-path:{shown}}}"
+                      f"{at[2]}{{clip-path:{shown};{step}}}{at[3]}{{clip-path:{hidden}}}{tail}}}")
+        moves.append(f"{at[0]}{{transform:translateX(0);{step}}}{at[1]}{{transform:translateX({width:.1f}px)}}"
+                     f"{at[2]}{{transform:translateX({width:.1f}px);{step}}}{at[3]}{{transform:translateX(0)}}")
+        spans = "".join(f'<tspan fill="{fill}" font-weight="{weight}">{escape(content)}</tspan>' for content, fill, weight in line)
+        body.append(f'<text class="typed{i}" x="{x}" y="{y}" font-family="{MONO}" font-size="{size}" '
+                    f'textLength="{width:.1f}" xml:space="preserve"{" opacity=\'0\'" if i else ""}>{spans}</text>')
 
-        rules = f".typed{{animation:type {every}s linear infinite}}.cursor{{animation:move {every}s linear infinite,blink 1.2s steps(1) {delay}s infinite}}"
-        frames = cycle("type", "clip-path", hidden, shown) + cycle("move", "transform", back, "translateX(0)")
-    else:
-        timing = f"{seconds:.2f}s steps({count}) {delay}s both"
-        rules = f".typed{{animation:type {timing}}}.cursor{{animation:move {timing},blink 1.2s steps(1) {delay + seconds + .3:.2f}s infinite}}"
-        frames = f"@keyframes type{{from{{clip-path:{hidden}}}to{{clip-path:{shown}}}}}@keyframes move{{from{{transform:{back}}}}}"
-    style = motion(rules, frames + "@keyframes blink{60%{opacity:0}}")
-    return (f'{style}<text class="typed" x="{x}" y="{y}" font-family="{MONO}" font-size="{size}" '
-            f'textLength="{width:.1f}" xml:space="preserve">{spans}</text>'
-            f'<rect class="cursor" x="{x + width + 4:.1f}" y="{y - size * .88:.1f}" width="{size * .5:.1f}" '
-            f'height="{size * 1.1:.1f}" rx="1" fill="{cursor}"/>')
+    style = motion("".join(rules), "".join(frames) + f"@keyframes move{{{''.join(moves)}}}@keyframes blink{{65%{{opacity:0}}}}")
+    return (style + "".join(body)
+            + f'<rect class="cursor" x="{x + 3}" y="{y - size * .88:.1f}" width="{size * .5:.1f}" height="{size * 1.1:.1f}" '
+              f'rx="1" fill="{cursor}" transform="translate({counts[0] * advance:.1f} 0)"/>')
 
 
 def staged(name, starts, seconds, hidden, leave=80):

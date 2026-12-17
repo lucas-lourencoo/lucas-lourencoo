@@ -32,6 +32,12 @@ PROJECTS = [
      "Next.js · Supabase", "Private"),
 ]
 
+PHRASES = [
+    "built an AI agent that interviews candidates",
+    "shipped card payments to 660+ franchise units",
+    "making a pixel-art RPG in Godot",
+]
+
 # Commands split the way a shell highlights them: (content, token).
 SECTIONS = [
     ("about", "About", [("whoami", "command")]),
@@ -109,9 +115,10 @@ def banner():
             f'<path d="M0 274 C200 260 420 272 600 264 S800 252 880 258 V340 H0Z" fill="{c["ground"]}"/>',
             *(f'<ellipse class="petal" style="animation-delay:{delay}s" cx="{x}" cy="{y}" rx="3.4" ry="2.2" fill="{t["accent"]}"/>' for x, y, delay in petals),
             "</g>",
-            f'<g class="in name">{text(40, 118, "Lucas Lourenço", 56, c["text"], weight=700, spacing="-1.4")}</g>',
-typed(42, 152, [("Software engineer.", c["text"], 600), (" Full stack and AI agents.", c["sub"], 400)],
-                  16, t["accent"], delay=.7, pace=.04),
+            f'<g class="in name">{text(40, 104, "Lucas Lourenço", 56, c["text"], weight=700, spacing="-1.4")}</g>',
+            text(42, 140, "Software engineer. Full stack and AI agents.", 20, c["sub"], weight=500),
+            text(42, 176, "$", 16, t["string"], font=MONO),
+            typed(62, 176, [[(phrase, c["text"], 400)] for phrase in PHRASES], 16, t["accent"], pace=.06, hold=2.4),
             "</g>",
             f'<rect x=".5" y=".5" width="{width - 1}" height="{height - 1}" rx="{RADIUS}" fill="none" stroke="{c["edge"]}"/>',
         ])
@@ -134,7 +141,7 @@ def section(index, slug, name, command):
                         for content, token in prompt)
         parts = [(content, colors[token], 700 if token in ("command", "user") else 400) for content, token in command]
         return (f'<text x="0" y="21" font-family="{MONO}" font-size="{size}" textLength="{prompt_width:.1f}" '
-                f'xml:space="preserve">{spans}</text>' + typed(round(prompt_width, 1), 21, parts, size, t["accent"], every=None if index == 1 else 12))
+                f'xml:space="preserve">{spans}</text>' + typed(round(prompt_width, 1), 21, [parts], size, t["accent"]))
 
     save(f"section-{slug}", width, height, f"{name}: {''.join(content for content, _ in command)}", draw)
 
