@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 412 118" width="412" height="118" role="img">
+<title>Degree: Information Systems (B.Sc.)</title>
+<clipPath id="card"><rect x=".5" y=".5" width="411" height="111" rx="10"/></clipPath>
+<g clip-path="url(#card)"><rect width="96" height="112" fill="#f0e1ec"/><style>@media (prefers-reduced-motion: no-preference) {.tassel{animation:tassel 3.2s ease-in-out infinite alternate;transform-origin:78px 49px}}
+@keyframes tassel{from{transform:rotate(9deg)}to{transform:rotate(-9deg)}}</style><path d="M30 54V70C30 79 66 79 66 70V54Z" fill="#ab89a3"/><path d="M48 32L82 48L48 64L14 48Z" fill="#7d4f73"/><g class="tassel"><path d="M78 49V68" stroke="#a5829d" stroke-width="2.4" stroke-linecap="round"/><rect x="74.5" y="67" width="7" height="11" rx="2.5" fill="#a5829d" /></g></g>
+<rect x="0.5" y="0.5" width="411" height="111" rx="10" fill="none" stroke="#dedfe0"/>
+<text x="116" y="35" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="600" fill="#7d4f73" text-anchor="start" xml:space="preserve">Degree</text>
+<text x="116" y="63" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="600" fill="#1c1c1a" text-anchor="start" xml:space="preserve">Information Systems</text>
+<text x="116" y="86" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#63625c" text-anchor="start" xml:space="preserve">B.Sc.</text>
+</svg>
