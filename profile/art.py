@@ -1,10 +1,10 @@
-"""Animated illustrations for the project cards. Each one shows what the project does.
+"""Animated illustrations: wide scenes for the project cards, small ones for the About facts.
 
 A card may be scrolled into view at any moment, so the scenes loop: the action
 takes the first part of the cycle and the finished picture rests for the remainder.
 Only transform and opacity move, except for the score ring's stroke.
 """
-from theme import MONO, SANS, mix, motion, staged, text
+from theme import MONO, SANS, THEMES, mix, motion, staged, text
 
 WIDTH, HEIGHT = 412, 140
 EASE = "cubic-bezier(0.23, 1, 0.32, 1)"
@@ -157,3 +157,48 @@ def escala_meod(t, ink, tint):
     rules, frames = staged("p", starts, 7, "scale(.92)")
     style = motion(rules + ".p{transform-box:fill-box;transform-origin:center}", frames)
     return style + "".join(cells)
+
+
+# --- About facts, drawn in a 96 by 112 panel -----------------------------------
+
+def interviewer(t, ink, tint):
+    """Gloria is typing the next question."""
+    style = motion(
+        ".dot{animation:dot 2.4s ease-in-out infinite}",
+        "@keyframes dot{0%,45%,100%{transform:none;opacity:.55}18%{transform:translateY(-4px);opacity:1}}")
+    dots = "".join(f'<circle class="dot" style="animation-delay:{i * .16:.2f}s" cx="{36 + i * 12}" cy="54" r="3.6" fill="{tint}"/>' for i in range(3))
+    star = "M74 18C75 24.500 77.500 27 84 28C77.500 29 75 31.500 74 38C73 31.500 70.500 29 64 28C70.500 27 73 24.500 74 18Z"
+    return (style + rect(18, 36, 60, 36, ink, 11) + f'<path d="M28 68V83L44 70Z" fill="{ink}"/>' + dots
+            + f'<path d="{star}" fill="{t["paper"] if t is THEMES["dark"] else ink}" stroke="{tint}" stroke-width="3" paint-order="stroke"/>')
+
+
+def card_and_map(t, ink, tint):
+    """A bank card for the payment system, with a pin for the maps."""
+    style = motion(
+        f".pin{{animation:pin 6s {EASE} infinite}}",
+        "@keyframes pin{0%,6%{transform:translateY(-12px);opacity:0}14%,92%{transform:none;opacity:1}100%{transform:none;opacity:0}}")
+    soft = mix(ink, tint, .45)
+    return (style + rect(14, 42, 60, 40, ink, 7) + rect(14, 51, 60, 7, soft) + rect(21, 67, 16, 7, tint, 2)
+            + f'<g transform="translate(68 60)"><g class="pin"><path d="M0 0C-6-8-11-13-11-20A11 11 0 1 1 11-20C11-13 6-8 0 0Z" '
+              f'fill="{t["paper"] if t is THEMES["dark"] else ink}" stroke="{tint}" stroke-width="4" paint-order="stroke"/><circle cy="-20" r="4.2" fill="{tint}"/></g></g>')
+
+
+def graduation(t, ink, tint):
+    """The tassel swings from the corner of the cap."""
+    style = motion(
+        ".tassel{animation:tassel 3.2s ease-in-out infinite alternate;transform-origin:78px 49px}",
+        "@keyframes tassel{from{transform:rotate(9deg)}to{transform:rotate(-9deg)}}")
+    cord = t["paper"] if t is THEMES["dark"] else mix(ink, tint, .35)
+    return (style + f'<path d="M30 54V70C30 79 66 79 66 70V54Z" fill="{mix(ink, tint, .4)}"/><path d="M48 32L82 48L48 64L14 48Z" fill="{ink}"/>'
+            + f'<g class="tassel"><path d="M78 49V68" stroke="{cord}" stroke-width="2.4" stroke-linecap="round"/>{rect(74.5, 67, 7, 11, cord, 2.5)}</g>')
+
+
+def greetings(t, ink, tint):
+    """The same hello in three languages, one after another."""
+    words = ("Olá", "Hola", "Hello")
+    frames = ("@keyframes hi0{0%,29%{opacity:1;transform:none}33%,96%{opacity:0;transform:translateY(5px)}100%{opacity:1;transform:none}}"
+              "@keyframes hi1{0%,33%{opacity:0;transform:translateY(5px)}37%,62%{opacity:1;transform:none}66%,100%{opacity:0;transform:none}}"
+              "@keyframes hi2{0%,66%{opacity:0;transform:translateY(5px)}70%,92%{opacity:1;transform:none}96%,100%{opacity:0;transform:none}}")
+    style = motion("".join(f".hi{i}{{animation:hi{i} 9s {EASE} infinite}}" for i in range(3)), frames)
+    said = "".join(f'<g class="hi{i}"{" opacity=\'0\'" if i else ""}>{text(48, 59, word, 17, tint, weight=700, anchor="middle")}</g>' for i, word in enumerate(words))
+    return style + rect(14, 34, 68, 38, ink, 12) + f'<path d="M68 68V84L52 70Z" fill="{ink}"/>' + said

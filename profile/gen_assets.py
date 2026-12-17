@@ -1,4 +1,4 @@
-"""Generate the static profile assets: banner, impact tiles and project cards.
+"""Generate the static profile assets: banner, headings, facts, impact tiles and project cards.
 
 Usage: python profile/gen_assets.py
 """
@@ -7,6 +7,14 @@ import json
 
 import art
 from theme import GUTTER, MONO, OUT, RADIUS, SHELL, THEMES, mix, motion, panel, save, staged, text, typed, wrap
+
+# Each fact has one or more columns of (value, detail).
+FACTS = [
+    ("now", "teal", art.interviewer, "Now", [("Full Stack Developer", "Connectabil")]),
+    ("before", "ochre", art.card_and_map, "Before", [("Card payments", "Geospatial interfaces, design systems")]),
+    ("degree", "plum", art.graduation, "Degree", [("Information Systems", "B.Sc.")]),
+    ("languages", "clay", art.greetings, "Languages", [("Portuguese", "native"), ("Spanish", "advanced"), ("English", "intermediate")]),
+]
 
 IMPACT = [
     ("interviews", "clay", "2,500+", "interviews run by Gloria, 100+ more each week"),
@@ -209,6 +217,26 @@ def section(index, slug, name, command):
     save(f"section-{slug}", width, height, f"{name}: {''.join(content for content, _ in command)}", draw)
 
 
+def fact(slug, pigment, illustration, label, columns):
+    """One line of the About section: a small scene on the left, the fact on the right."""
+    width, height, side = 412, 112, 96
+
+    def draw(t):
+        ink, tint = t[pigment]
+        size, offsets = (17, (0,)) if len(columns) == 1 else (15, (0, 104, 188))
+        return "\n".join([
+            f'<clipPath id="card"><rect x=".5" y=".5" width="{width - 1}" height="{height - 1}" rx="{RADIUS}"/></clipPath>',
+            f'<g clip-path="url(#card)"><rect width="{side}" height="{height}" fill="{tint}"/>{illustration(t, ink, tint)}</g>',
+            panel(width, height, t),
+            text(side + 20, 35, label, 14, ink, weight=600),
+            *(text(side + 20 + offset, 63, value, size, t["text"], weight=600) for offset, (value, _) in zip(offsets, columns)),
+            *(text(side + 20 + offset, 86, detail, 14, t["muted"]) for offset, (_, detail) in zip(offsets, columns)),
+        ])
+
+    facts = ", ".join(f"{value} ({detail})" for value, detail in columns)
+    save(f"about-{slug}", width, height + GUTTER, f"{label}: {facts}", draw)
+
+
 def impact_figure(slug, ink, tint):
     """Small figure in the tile's top right corner, about 88 by 40."""
     soft = mix(tint, ink, .32)
@@ -279,6 +307,8 @@ if __name__ == "__main__":
         link(*button)
     for index, heading in enumerate(SECTIONS, 1):
         section(index, *heading)
+    for item in FACTS:
+        fact(*item)
     for tile in IMPACT:
         impact(*tile)
     for card in PROJECTS:

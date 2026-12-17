@@ -8,14 +8,14 @@
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="profile/section-about-dark.svg"><img src="profile/section-about-light.svg" width="456" alt="About"></picture>
 
-I'm a software engineer in Campo Grande, Brazil, with 6+ years building web products for HR tech, retail franchises, agribusiness and institutions. At Connectabil I designed and built Gloria, an AI agent that interviews candidates and gives recruiters structured feedback.
+I'm a software engineer in Campo Grande, Brazil, with **6+ years** building web products for HR tech, retail franchises, agribusiness and institutions. At Connectabil I designed and built **Gloria, an AI agent that interviews candidates** and gives recruiters structured feedback.
 
-<table>
-  <tr><td><strong>Now</strong></td><td>Full Stack Developer at Connectabil</td></tr>
-  <tr><td><strong>Before</strong></td><td>Card payments, geospatial interfaces, design systems</td></tr>
-  <tr><td><strong>Degree</strong></td><td>B.Sc. in Information Systems</td></tr>
-  <tr><td><strong>Languages</strong></td><td>Portuguese (native), Spanish (advanced), English (intermediate)</td></tr>
-</table>
+<p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/about-now-dark.svg"><img src="profile/about-now-light.svg" width="412" alt="Now: Full Stack Developer at Connectabil"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/about-before-dark.svg"><img src="profile/about-before-light.svg" width="412" alt="Before: card payments, geospatial interfaces, design systems"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/about-degree-dark.svg"><img src="profile/about-degree-light.svg" width="412" alt="Degree: B.Sc. in Information Systems"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/about-languages-dark.svg"><img src="profile/about-languages-light.svg" width="412" alt="Languages: Portuguese (native), Spanish (advanced), English (intermediate)"></picture>
+</p>
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="profile/section-impact-dark.svg"><img src="profile/section-impact-light.svg" width="456" alt="Impact"></picture>
 
