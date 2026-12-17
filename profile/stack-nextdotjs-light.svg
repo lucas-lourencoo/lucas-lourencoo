@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 98" width="100" height="98" role="img">
+<title>Next.js</title>
+<style>@media (prefers-reduced-motion: no-preference) {.logo{animation:lift 7s ease-in-out 0.24s infinite}}
+@keyframes lift{0%,14%,100%{transform:none}7%{transform:translateY(-4px)}}</style>
+<rect x="0.5" y="0.5" width="99" height="91" rx="10" fill="none" stroke="#dedfe0"/>
+<g class="logo"><path transform="translate(34 18) scale(1.3333)" fill="#1c1c1a" d="M18.665 21.978C16.758 23.255 14.465 24 12 24 5.377 24 0 18.623 0 12S5.377 0 12 0s12 5.377 12 12c0 3.583-1.574 6.801-4.067 9.001L9.219 7.2H7.2v9.596h1.615V9.251l9.85 12.727Zm-3.332-8.533 1.6 2.061V7.2h-1.6v6.245Z"/></g>
+<text x="50.0" y="74" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="500" fill="#63625c" text-anchor="middle" xml:space="preserve">Next.js</text>
+</svg>

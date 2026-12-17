@@ -2,8 +2,10 @@
 
 Usage: python profile/gen_assets.py
 """
+import json
+
 import art
-from theme import GUTTER, MONO, RADIUS, SHELL, THEMES, mix, motion, panel, save, staged, text, typed, wrap
+from theme import GUTTER, MONO, OUT, RADIUS, SHELL, THEMES, mix, motion, panel, save, staged, text, typed, wrap
 
 IMPACT = [
     ("interviews", "clay", "2,500+", "interviews run by Gloria, 100+ more each week"),
@@ -30,6 +32,26 @@ PROJECTS = [
     ("escala-meod", "teal", art.escala_meod, "Escala Me'od",
      "Members mark the Saturdays they can't serve. The app drafts the worship team's schedule and exports it as PNG or PDF.",
      "Next.js · Supabase", "Private"),
+]
+
+# Icons live in a 20 by 20 box and are drawn with strokes.
+LINKS = [
+    ("portfolio", "Portfolio", "ochre",
+     '<circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.6 2.2 3.6 4.7 3.6 7.5s-1 5.3-3.6 7.5c-2.6-2.2-3.6-4.7-3.6-7.5s1-5.3 3.6-7.5Z"/>'),
+    ("linkedin", "LinkedIn", "slate",
+     '<rect x="2.5" y="2.5" width="15" height="15" rx="3"/><path d="M6.5 9v4.8M6.5 6.3v.1M9.8 13.8V9M9.8 11.2c0-1.4.8-2.2 1.9-2.2s1.8.8 1.8 2.2v2.6"/>'),
+    ("email", "Email", "clay",
+     '<rect x="2.5" y="4" width="15" height="12" rx="2.5"/><path d="M3.2 5.8 10 11l6.8-5.2"/>'),
+]
+
+# Logo paths come from Simple Icons (CC0). Each one takes the pigment closest to its brand colour.
+ICONS = json.loads((OUT / "icons.json").read_text(encoding="utf-8"))
+STACK = [
+    ("typescript", "TypeScript", "slate"), ("react", "React", "teal"), ("nextdotjs", "Next.js", None),
+    ("redux", "Redux", "plum"), ("tailwindcss", "Tailwind", "teal"), ("storybook", "Storybook", "clay"),
+    ("nodedotjs", "Node.js", "sage"), ("nestjs", "NestJS", "clay"), ("graphql", "GraphQL", "plum"),
+    ("postgresql", "PostgreSQL", "slate"), ("mongodb", "MongoDB", "sage"), ("redis", "Redis", "clay"),
+    ("amazonaws", "AWS", "ochre"), ("docker", "Docker", "slate"), ("jest", "Jest", "clay"), ("sentry", "Sentry", "plum"),
 ]
 
 # Commands split the way a shell highlights them: (content, token).
@@ -116,6 +138,43 @@ def banner():
     save("banner", width, height, "Lucas Lourenço, software engineer. Full stack and AI agents.", draw)
 
 
+def link(slug, label, pigment, icon):
+    """Contact button. Three fit a row on desktop and they stack on phones."""
+    width, height = 273, 52
+
+    def draw(t):
+        ink, tint = t[pigment]
+        return "\n".join([
+            panel(width, height, t),
+            f'<rect x="10" y="10" width="32" height="32" rx="7" fill="{tint}"/>',
+            f'<g transform="translate(16 16)" fill="none" stroke="{ink}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{icon}</g>',
+            text(54, 31, label, 15, t["text"], weight=600),
+            f'<path d="M{width - 27} 31l9-9m-7.500 0h7.500v7.500" fill="none" stroke="{t["muted"]}" stroke-width="1.6" '
+            f'stroke-linecap="round" stroke-linejoin="round"/>',
+        ])
+
+    save(f"link-{slug}", width, height + GUTTER, label, draw)
+
+
+def stack_tile(index, slug, label, pigment):
+    """One technology. Eight fit a row on desktop, three on a phone."""
+    width, height = 100, 92
+
+    def draw(t):
+        ink = t[pigment][0] if pigment else t["text"]
+        # Tiles share a clock, so the small lift travels along the grid.
+        lift = motion(f".logo{{animation:lift 7s ease-in-out {index * .12:.2f}s infinite}}",
+                      "@keyframes lift{0%,14%,100%{transform:none}7%{transform:translateY(-4px)}}")
+        return "\n".join([
+            lift,
+            panel(width, height, t),
+            f'<g class="logo"><path transform="translate(34 18) scale(1.3333)" fill="{ink}" d="{ICONS[slug]}"/></g>',
+            text(width / 2, 74, label, 13, t["muted"], anchor="middle", weight=500),
+        ])
+
+    save(f"stack-{slug}", width, height + GUTTER, label, draw)
+
+
 def section(index, slug, name, command):
     """Section heading drawn as a shell prompt. It is narrow on purpose: the README
     places it inside an <h2>, so it stays readable on phones and GitHub adds the rule.
@@ -199,6 +258,10 @@ def project(slug, pigment, illustration, name, description, stack, status):
 
 if __name__ == "__main__":
     banner()
+    for index, tech in enumerate(STACK):
+        stack_tile(index, *tech)
+    for button in LINKS:
+        link(*button)
     for index, heading in enumerate(SECTIONS, 1):
         section(index, *heading)
     for tile in IMPACT:
