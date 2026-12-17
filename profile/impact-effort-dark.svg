@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 273 142" width="273" height="142" role="img">
 <title>30% less manual recruiting effort</title>
-<rect width="273" height="136" rx="10" fill="#181824"/>
-<text x="24" y="62" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="40" font-weight="700" fill="#9092ff" text-anchor="start" letter-spacing="-1" xml:space="preserve">30%</text>
+<rect width="273" height="136" rx="10" fill="#212d21"/>
+<text x="24" y="62" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="40" font-weight="700" fill="#93b88b" text-anchor="start" letter-spacing="-1" xml:space="preserve">30%</text>
 <style>@media (prefers-reduced-motion: no-preference) {.cut{animation:cut 6s cubic-bezier(0.23,1,0.32,1) infinite}}
-@keyframes cut{0%,12%{opacity:1;transform:none}24%,86%{opacity:0;transform:translateX(8px)}92%,100%{opacity:1;transform:none}}</style><rect x="149" y="42" width="100" height="10" rx="5" fill="#3e3f6a" fill-opacity=".6"/><rect x="149" y="42" width="70" height="10" rx="5" fill="#9092ff"/><rect class="cut" x="213" y="42" width="36" height="10" rx="5" fill="#9092ff" opacity="0"/>
-<text x="24" y="92" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#f2f1ed" text-anchor="start" xml:space="preserve">less manual recruiting effort</text>
+@keyframes cut{0%,12%{opacity:1;transform:none}24%,86%{opacity:0;transform:translateX(8px)}92%,100%{opacity:1;transform:none}}</style><rect x="149" y="42" width="100" height="10" rx="5" fill="#455943" fill-opacity=".6"/><rect x="149" y="42" width="70" height="10" rx="5" fill="#93b88b"/><rect class="cut" x="213" y="42" width="36" height="10" rx="5" fill="#93b88b" opacity="0"/>
+<text x="24" y="92" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" fill="#ededec" text-anchor="start" xml:space="preserve">less manual recruiting effort</text>
 </svg>
