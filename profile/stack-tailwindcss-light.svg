@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 98" width="100" height="98" role="img">
+<title>Tailwind</title>
+<style>@media (prefers-reduced-motion: no-preference) {.logo{animation:lift 7s ease-in-out 0.48s infinite}}
+@keyframes lift{0%,14%,100%{transform:none}7%{transform:translateY(-4px)}}</style>
+<rect x="0.5" y="0.5" width="99" height="91" rx="10" fill="none" stroke="#dedfe0"/>
+<g class="logo"><path transform="translate(34 18) scale(1.3333)" fill="#33736e" d="M12.001,4.8c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 C13.666,10.618,15.027,12,18.001,12c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C16.337,6.182,14.976,4.8,12.001,4.8z M6.001,12c-3.2,0-5.2,1.6-6,4.8c1.2-1.6,2.6-2.2,4.2-1.8c0.913,0.228,1.565,0.89,2.288,1.624 c1.177,1.194,2.538,2.576,5.512,2.576c3.2,0,5.2-1.6,6-4.8c-1.2,1.6-2.6,2.2-4.2,1.8c-0.913-0.228-1.565-0.89-2.288-1.624 C10.337,13.382,8.976,12,6.001,12z"/></g>
+<text x="50.0" y="74" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="500" fill="#63625c" text-anchor="middle" xml:space="preserve">Tailwind</text>
+</svg>

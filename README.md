@@ -39,13 +39,26 @@ Install Fast Copy from the [Chrome Web Store](https://chromewebstore.google.com/
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="profile/section-stack-dark.svg"><img src="profile/section-stack-light.svg" width="456" alt="Stack"></picture>
 
-<table>
-  <tr><td><strong>Frontend</strong></td><td>TypeScript, React, Next.js, Redux Toolkit, Tailwind CSS, Storybook</td></tr>
-  <tr><td><strong>Backend</strong></td><td>Node.js, NestJS, GraphQL, REST, WebSockets</td></tr>
-  <tr><td><strong>Data</strong></td><td>PostgreSQL, MongoDB, Redis</td></tr>
-  <tr><td><strong>AI</strong></td><td>Agents, RAG, LLM workflows, audio transcription</td></tr>
-  <tr><td><strong>Cloud and quality</strong></td><td>AWS, Docker, CI/CD, Jest, Sentry</td></tr>
-</table>
+<p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/stack-typescript-dark.svg"><img src="profile/stack-typescript-light.svg" width="100" alt="TypeScript"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/stack-react-dark.svg"><img src="profile/stack-react-light.svg" width="100" alt="React"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/stack-nextdotjs-dark.svg"><img src="profile/stack-nextdotjs-light.svg" width="100" alt="Next.js"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/stack-redux-dark.svg"><img src="profile/stack-redux-light.svg" width="100" alt="Redux"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/stack-tailwindcss-dark.svg"><img src="profile/stack-tailwindcss-light.svg" width="100" alt="Tailwind"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/stack-storybook-dark.svg"><img src="profile/stack-storybook-light.svg" width="100" alt="Storybook"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/stack-nodedotjs-dark.svg"><img src="profile/stack-nodedotjs-light.svg" width="100" alt="Node.js"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/stack-nestjs-dark.svg"><img src="profile/stack-nestjs-light.svg" width="100" alt="NestJS"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/stack-graphql-dark.svg"><img src="profile/stack-graphql-light.svg" width="100" alt="GraphQL"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/stack-postgresql-dark.svg"><img src="profile/stack-postgresql-light.svg" width="100" alt="PostgreSQL"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/stack-mongodb-dark.svg"><img src="profile/stack-mongodb-light.svg" width="100" alt="MongoDB"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/stack-redis-dark.svg"><img src="profile/stack-redis-light.svg" width="100" alt="Redis"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/stack-amazonaws-dark.svg"><img src="profile/stack-amazonaws-light.svg" width="100" alt="AWS"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/stack-docker-dark.svg"><img src="profile/stack-docker-light.svg" width="100" alt="Docker"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/stack-jest-dark.svg"><img src="profile/stack-jest-light.svg" width="100" alt="Jest"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/stack-sentry-dark.svg"><img src="profile/stack-sentry-light.svg" width="100" alt="Sentry"></picture>
+</p>
+
+**Also:** AI agents, RAG, LLM workflows, audio transcription, REST, WebSockets and CI/CD.
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="profile/section-activity-dark.svg"><img src="profile/section-activity-light.svg" width="456" alt="Activity"></picture>
 

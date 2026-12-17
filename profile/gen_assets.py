@@ -2,8 +2,10 @@
 
 Usage: python profile/gen_assets.py
 """
+import json
+
 import art
-from theme import GUTTER, MONO, RADIUS, SHELL, THEMES, mix, motion, panel, save, staged, text, typed, wrap
+from theme import GUTTER, MONO, OUT, RADIUS, SHELL, THEMES, mix, motion, panel, save, staged, text, typed, wrap
 
 IMPACT = [
     ("interviews", "clay", "2,500+", "interviews run by Gloria, 100+ more each week"),
@@ -40,6 +42,16 @@ LINKS = [
      '<rect x="2.5" y="2.5" width="15" height="15" rx="3"/><path d="M6.5 9v4.8M6.5 6.3v.1M9.8 13.8V9M9.8 11.2c0-1.4.8-2.2 1.9-2.2s1.8.8 1.8 2.2v2.6"/>'),
     ("email", "Email", "clay",
      '<rect x="2.5" y="4" width="15" height="12" rx="2.5"/><path d="M3.2 5.8 10 11l6.8-5.2"/>'),
+]
+
+# Logo paths come from Simple Icons (CC0). Each one takes the pigment closest to its brand colour.
+ICONS = json.loads((OUT / "icons.json").read_text(encoding="utf-8"))
+STACK = [
+    ("typescript", "TypeScript", "slate"), ("react", "React", "teal"), ("nextdotjs", "Next.js", None),
+    ("redux", "Redux", "plum"), ("tailwindcss", "Tailwind", "teal"), ("storybook", "Storybook", "clay"),
+    ("nodedotjs", "Node.js", "sage"), ("nestjs", "NestJS", "clay"), ("graphql", "GraphQL", "plum"),
+    ("postgresql", "PostgreSQL", "slate"), ("mongodb", "MongoDB", "sage"), ("redis", "Redis", "clay"),
+    ("amazonaws", "AWS", "ochre"), ("docker", "Docker", "slate"), ("jest", "Jest", "clay"), ("sentry", "Sentry", "plum"),
 ]
 
 # Commands split the way a shell highlights them: (content, token).
@@ -144,6 +156,25 @@ def link(slug, label, pigment, icon):
     save(f"link-{slug}", width, height + GUTTER, label, draw)
 
 
+def stack_tile(index, slug, label, pigment):
+    """One technology. Eight fit a row on desktop, three on a phone."""
+    width, height = 100, 92
+
+    def draw(t):
+        ink = t[pigment][0] if pigment else t["text"]
+        # Tiles share a clock, so the small lift travels along the grid.
+        lift = motion(f".logo{{animation:lift 7s ease-in-out {index * .12:.2f}s infinite}}",
+                      "@keyframes lift{0%,14%,100%{transform:none}7%{transform:translateY(-4px)}}")
+        return "\n".join([
+            lift,
+            panel(width, height, t),
+            f'<g class="logo"><path transform="translate(34 18) scale(1.3333)" fill="{ink}" d="{ICONS[slug]}"/></g>',
+            text(width / 2, 74, label, 13, t["muted"], anchor="middle", weight=500),
+        ])
+
+    save(f"stack-{slug}", width, height + GUTTER, label, draw)
+
+
 def section(index, slug, name, command):
     """Section heading drawn as a shell prompt. It is narrow on purpose: the README
     places it inside an <h2>, so it stays readable on phones and GitHub adds the rule.
@@ -227,6 +258,8 @@ def project(slug, pigment, illustration, name, description, stack, status):
 
 if __name__ == "__main__":
     banner()
+    for index, tech in enumerate(STACK):
+        stack_tile(index, *tech)
     for button in LINKS:
         link(*button)
     for index, heading in enumerate(SECTIONS, 1):
