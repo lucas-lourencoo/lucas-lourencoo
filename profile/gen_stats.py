@@ -175,7 +175,7 @@ def heatmap(data):
             first = date.fromisoformat(week["contributionDays"][0]["date"])
             if first.month != month:
                 # Skip a label that would collide with the previous one or the edge.
-                if x - label_x >= 36 and index < len(weeks) - 2:
+                if x - label_x >= 2 * pitch and index < len(weeks) - 2:
                     body.append(text(x, top - 12, first.strftime("%b"), 14, t["muted"]))
                     label_x = x
                 month = first.month
