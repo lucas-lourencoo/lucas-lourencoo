@@ -32,6 +32,16 @@ PROJECTS = [
      "Next.js · Supabase", "Private"),
 ]
 
+# Icons live in a 20 by 20 box and are drawn with strokes.
+LINKS = [
+    ("portfolio", "Portfolio", "ochre",
+     '<circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.6 2.2 3.6 4.7 3.6 7.5s-1 5.3-3.6 7.5c-2.6-2.2-3.6-4.7-3.6-7.5s1-5.3 3.6-7.5Z"/>'),
+    ("linkedin", "LinkedIn", "slate",
+     '<rect x="2.5" y="2.5" width="15" height="15" rx="3"/><path d="M6.5 9v4.8M6.5 6.3v.1M9.8 13.8V9M9.8 11.2c0-1.4.8-2.2 1.9-2.2s1.8.8 1.8 2.2v2.6"/>'),
+    ("email", "Email", "clay",
+     '<rect x="2.5" y="4" width="15" height="12" rx="2.5"/><path d="M3.2 5.8 10 11l6.8-5.2"/>'),
+]
+
 # Commands split the way a shell highlights them: (content, token).
 SECTIONS = [
     ("about", "About", [("whoami", "command")]),
@@ -114,6 +124,24 @@ def banner():
         ])
 
     save("banner", width, height, "Lucas Lourenço, software engineer. Full stack and AI agents.", draw)
+
+
+def link(slug, label, pigment, icon):
+    """Contact button. Three fit a row on desktop and they stack on phones."""
+    width, height = 273, 52
+
+    def draw(t):
+        ink, tint = t[pigment]
+        return "\n".join([
+            panel(width, height, t),
+            f'<rect x="10" y="10" width="32" height="32" rx="7" fill="{tint}"/>',
+            f'<g transform="translate(16 16)" fill="none" stroke="{ink}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">{icon}</g>',
+            text(54, 31, label, 15, t["text"], weight=600),
+            f'<path d="M{width - 27} 31l9-9m-7.500 0h7.500v7.500" fill="none" stroke="{t["muted"]}" stroke-width="1.6" '
+            f'stroke-linecap="round" stroke-linejoin="round"/>',
+        ])
+
+    save(f"link-{slug}", width, height + GUTTER, label, draw)
 
 
 def section(index, slug, name, command):
@@ -199,6 +227,8 @@ def project(slug, pigment, illustration, name, description, stack, status):
 
 if __name__ == "__main__":
     banner()
+    for button in LINKS:
+        link(*button)
     for index, heading in enumerate(SECTIONS, 1):
         section(index, *heading)
     for tile in IMPACT:

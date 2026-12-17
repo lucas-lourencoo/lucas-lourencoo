@@ -1,9 +1,10 @@
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/banner-dark.svg">
-  <img src="profile/banner-light.svg" width="880" alt="Lucas Lourenço, software engineer. Full stack and AI agents.">
-</picture>
+<p><picture><source media="(prefers-color-scheme: dark)" srcset="profile/banner-dark.svg"><img src="profile/banner-light.svg" width="828" alt="Lucas Lourenço, software engineer. Full stack and AI agents."></picture></p>
 
-[Portfolio](https://www.negotech.com.br) · [LinkedIn](https://www.linkedin.com/in/lucas-lourenco2802/) · [Email](mailto:lucascelestiano@gmail.com)
+<p>
+<a href="https://www.negotech.com.br"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/link-portfolio-dark.svg"><img src="profile/link-portfolio-light.svg" width="273" alt="Portfolio"></picture></a>
+<a href="https://www.linkedin.com/in/lucas-lourenco2802/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/link-linkedin-dark.svg"><img src="profile/link-linkedin-light.svg" width="273" alt="LinkedIn"></picture></a>
+<a href="mailto:lucascelestiano@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/link-email-dark.svg"><img src="profile/link-email-light.svg" width="273" alt="Email"></picture></a>
+</p>
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="profile/section-about-dark.svg"><img src="profile/section-about-light.svg" width="456" alt="About"></picture>
 
