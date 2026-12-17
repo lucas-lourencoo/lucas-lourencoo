@@ -1,107 +1,57 @@
-<div align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/banner-dark.svg">
+  <img src="profile/banner-light.svg" width="880" alt="Lucas Lourenço, software engineer. Full stack and AI agents.">
+</picture>
 
-# Lucas Lourenço Silva
+[Portfolio](https://www.negotech.com.br) · [LinkedIn](https://www.linkedin.com/in/lucas-lourenco2802/) · [Email](mailto:lucascelestiano@gmail.com)
 
-### Software Engineer · Full Stack · AI-Powered Products
+## About <sup><sub><code>whoami</code></sub></sup>
 
-I build scalable web applications, developer tools, and AI-powered products that solve real business problems.
-
-<a href="https://www.linkedin.com/in/lucas-lourenco2802/">
-  <img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
-</a>
-<a href="mailto:lucascelestiano@gmail.com">
-  <img src="https://img.shields.io/badge/Email-Contact-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
-</a>
-<a href="https://github.com/lucas-lourencoo">
-  <img src="https://img.shields.io/badge/GitHub-Portfolio-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
-</a>
-
-</div>
-
-## About me
-
-I am a Software Engineer with 6+ years of experience building and maintaining digital products across HR tech, software consulting, agribusiness, and institutional systems.
-
-I work across the full development lifecycle — from understanding business requirements and designing application architecture to implementation, testing, monitoring, and production support. My current focus is on full-stack applications, AI agents, RAG, workflow automation, and maintainable product engineering.
-
-- Building full-stack and AI-powered products at **Connectabil**
-- Created **Gloria**, an AI interviewing agent that has completed **2,500+ interviews**
-- Helped reduce manual recruiting effort by **30%**
-- Delivered a payment solution supporting a network of **660+ franchise units**
-- Based in **Campo Grande, Brazil**
-
-## Core stack
-
-<div align="center">
-
-<img src="https://skillicons.dev/icons?i=ts,js,react,nextjs,nodejs,nestjs,graphql,postgres,mongodb,redis,aws,docker,tailwind,jest,git&perline=8" alt="TypeScript, JavaScript, React, Next.js, Node.js, NestJS, GraphQL, PostgreSQL, MongoDB, Redis, AWS, Docker, Tailwind CSS, Jest and Git" />
-
-</div>
-
-| Area | Technologies |
-| --- | --- |
-| **Frontend** | React, Next.js, TypeScript, Redux Toolkit, Tailwind CSS, Storybook |
-| **Backend** | Node.js, NestJS, GraphQL, REST APIs, WebSockets |
-| **Data** | PostgreSQL, MongoDB, Redis |
-| **Cloud & Quality** | AWS, Amazon S3, Docker, CI/CD, Jest, Sentry |
-| **AI & Automation** | Generative AI, AI Agents, RAG, LLM workflows, audio transcription, workflow automation |
-
-## Selected work
+I'm a software engineer in Campo Grande, Brazil, with 6+ years building web products for HR tech, retail franchises, agribusiness and institutions. At Connectabil I designed and built Gloria, an AI agent that interviews candidates and gives recruiters structured feedback.
 
 <table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>Fast Copy</h3>
-      <p>Cross-browser extension for copying, transforming, and reusing URLs through keyboard shortcuts.</p>
-      <p><strong>React · TypeScript · Vite · Manifest V3</strong></p>
-      <p>
-        <a href="https://github.com/lucas-lourencoo/fast-copy">Source code</a>
-        ·
-        <a href="https://chromewebstore.google.com/detail/bbbgfepehfgaopbfeccedcmcfijofbfn">Chrome Web Store</a>
-        ·
-        <a href="https://addons.mozilla.org/firefox/addon/fast-copy/">Firefox</a>
-      </p>
-    </td>
-    <td width="50%" valign="top">
-      <h3>Codbar Printer</h3>
-      <p>Desktop application for generating and printing barcode and QR-code labels from enterprise data.</p>
-      <p><strong>Java · Swing · SQL Server · Protheus</strong></p>
-      <p>
-        <a href="https://github.com/lucas-lourencoo/codbar_printer">Source code</a>
-      </p>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top">
-      <h3>Gloria</h3>
-      <p>AI interviewing agent that analyzes candidate profiles, formulates contextual questions, transcribes audio, and produces structured recruiter-facing feedback.</p>
-      <p><strong>AI Agents · RAG · Audio Analysis · Workflow Automation</strong></p>
-      <p>2,500+ interviews completed · 100+ interviews per week</p>
-    </td>
-    <td width="50%" valign="top">
-      <h3>Enterprise Products</h3>
-      <p>Full-stack systems delivered for HR tech, retail franchises, agribusiness, and institutional operations.</p>
-      <p><strong>Next.js · NestJS · GraphQL · PostgreSQL · AWS</strong></p>
-      <p>Payment workflows, geospatial interfaces, design systems, integrations, and production automation.</p>
-    </td>
-  </tr>
+  <tr><td><strong>Now</strong></td><td>Full Stack Developer at Connectabil</td></tr>
+  <tr><td><strong>Before</strong></td><td>Card payments, geospatial interfaces, design systems</td></tr>
+  <tr><td><strong>Degree</strong></td><td>B.Sc. in Information Systems</td></tr>
+  <tr><td><strong>Languages</strong></td><td>Portuguese (native), Spanish (advanced), English (intermediate)</td></tr>
 </table>
 
-## Engineering interests
+## Impact <sup><sub><code>cat impact.log</code></sub></sup>
 
-- Product-oriented software engineering
-- Full-stack architecture and API design
-- AI agents, RAG, and LLM-powered workflows
-- Developer experience and automation
-- Scalable frontend architecture and design systems
-- Observability, testing, and maintainability
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/impact-interviews-dark.svg"><img src="profile/impact-interviews-light.svg" width="273" alt="2,500+ interviews run by Gloria, 100+ more each week"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/impact-effort-dark.svg"><img src="profile/impact-effort-light.svg" width="273" alt="30% less manual recruiting effort"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/impact-franchises-dark.svg"><img src="profile/impact-franchises-light.svg" width="273" alt="660+ franchise units on the card payment system I delivered"></picture>
 
-## Let's connect
+## Projects <sup><sub><code>ls projects/</code></sub></sup>
 
-I enjoy working on products where engineering decisions create measurable business impact. If you would like to discuss software architecture, full-stack development, AI-powered products, or collaboration opportunities, reach out through [LinkedIn](https://www.linkedin.com/in/lucas-lourenco2802/) or [email](mailto:lucascelestiano@gmail.com).
+<a href="https://github.com/lucas-lourencoo/fast-copy"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/project-fast-copy-dark.svg"><img src="profile/project-fast-copy-light.svg" width="412" alt="Fast Copy. Copies the current tab's URL with one shortcut and keeps your last 10. Regex rules trim links per domain. TypeScript, Manifest V3."></picture></a>
+<a href="https://github.com/lucas-lourencoo/operator"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/project-devroast-dark.svg"><img src="profile/project-devroast-light.svg" width="412" alt="DevRoast. Paste your code, get a score and a review that skips the politeness. The 20 lowest scores make the leaderboard. Next.js, tRPC, Drizzle."></picture></a>
+<a href="https://github.com/lucas-lourencoo/codbar_printer"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/project-codbar-printer-dark.svg"><img src="profile/project-codbar-printer-light.svg" width="412" alt="Codbar Printer. Reads product and invoice data from Protheus and prints barcode and QR labels. Java, Swing, SQL Server."></picture></a>
+<a href="https://github.com/lucas-lourencoo/upload-ai-web"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/project-upload-ai-dark.svg"><img src="profile/project-upload-ai-light.svg" width="412" alt="Upload AI. Extracts audio from a video in the browser, transcribes it and drafts a YouTube title or description. Built during NLW. React, FFmpeg, OpenAI."></picture></a>
 
-<div align="center">
+Install Fast Copy from the [Chrome Web Store](https://chromewebstore.google.com/detail/bbbgfepehfgaopbfeccedcmcfijofbfn) or [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/fast-copy/).
 
-<sub>Building useful products with maintainable software and a strong sense of ownership.</sub>
+## In progress <sup><sub><code>git branch</code></sub></sup>
 
-</div>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/project-peregrino-dark.svg"><img src="profile/project-peregrino-light.svg" width="412" alt="O Peregrino. Top-down action RPG in 16-bit pixel art, based on The Pilgrim's Progress. Chapter I is playable in greybox. Godot 4, GDScript. Private repository."></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/project-escala-meod-dark.svg"><img src="profile/project-escala-meod-light.svg" width="412" alt="Escala Me'od. Members mark the Saturdays they can't serve. The app drafts the worship team's schedule and exports it as PNG or PDF. Next.js, Supabase. Private repository."></picture>
+
+## Stack <sup><sub><code>cat stack.json</code></sub></sup>
+
+<table>
+  <tr><td><strong>Frontend</strong></td><td>TypeScript, React, Next.js, Redux Toolkit, Tailwind CSS, Storybook</td></tr>
+  <tr><td><strong>Backend</strong></td><td>Node.js, NestJS, GraphQL, REST, WebSockets</td></tr>
+  <tr><td><strong>Data</strong></td><td>PostgreSQL, MongoDB, Redis</td></tr>
+  <tr><td><strong>AI</strong></td><td>Agents, RAG, LLM workflows, audio transcription</td></tr>
+  <tr><td><strong>Cloud and quality</strong></td><td>AWS, Docker, CI/CD, Jest, Sentry</td></tr>
+</table>
+
+## Activity <sup><sub><code>git log --stat</code></sub></sup>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/stats-heatmap-dark.svg"><img src="profile/stats-heatmap-light.svg" width="828" alt="Heatmap of GitHub contributions in the last 12 months"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/stats-totals-dark.svg"><img src="profile/stats-totals-light.svg" width="412" alt="Contribution totals, active days, longest streak and public repository count"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/stats-languages-dark.svg"><img src="profile/stats-languages-light.svg" width="412" alt="Most used languages in public repositories"></picture>
+
+## Contact <sup><sub><code>./contact.sh</code></sub></sup>
+
+I'm interested in international software engineering roles and teams building AI into real products. Write to me on [LinkedIn](https://www.linkedin.com/in/lucas-lourenco2802/) or by [email](mailto:lucascelestiano@gmail.com).
