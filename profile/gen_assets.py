@@ -2,6 +2,7 @@
 
 Usage: python profile/gen_assets.py
 """
+import base64
 import json
 
 import art
@@ -67,69 +68,83 @@ SECTIONS = [
 PROMPT = [("lucas", "user"), ("@", "muted"), ("github", "host"), (":", "muted"), ("~", "path"), ("$ ", "string")]
 
 # Late afternoon in Campo Grande for the light theme, dusk for the dark one.
-SCENE = {
-    "light": {"sky": "#f6e6c8", "haze": "#f1d3ab", "sun": "#e39a6b", "far": "#d9a988", "mid": "#a9ad80", "near": "#6f8a5f",
-              "ground": "#4f6b4a", "trunk": "#5b4334", "bloom": ("#e2b23c", "#d19a24", "#efc861"), "text": "#33261d", "sub": "#6b5040"},
-    "dark": {"sky": "#2a2a3d", "haze": "#4a3a4a", "sun": "#d98b6c", "far": "#5a4354", "mid": "#3f3b4b", "near": "#2c3540",
-             "ground": "#1f2a30", "trunk": "#171a20", "bloom": ("#c99a3a", "#a97e2c", "#dbb45c"), "text": "#f4eadc", "sub": "#cdb9a8"},
+SKY = {
+    "light": {"top": "#f8ead0", "haze": "#f3d3ac", "sun": ("#ffd9a8", "#e8a06e", "#cf7a5c"), "petal": "#f0b92a", "text": "#33261d", "sub": "#6b5040"},
+    "dark": {"top": "#262639", "haze": "#6a4a5a", "sun": ("#ffd2a2", "#e0936f", "#b9645a"), "petal": "#ffd85c", "text": "#f4eadc", "sub": "#d6c3b4"},
 }
+SCENE = OUT / "scene"
+BOXES = json.loads((SCENE / "layers.json").read_text(encoding="utf-8"))
 
 
-def macaw(x, y, scale, duration, delay, theme_name):
-    blue, gold = ("#3f78a8", "#e0aa35") if theme_name == "light" else ("#7fa9cc", "#d9ad55")
-    far_wing = mix(blue, "#1c2430", .3)
-    return (
-        f'<g transform="translate({x} {y}) scale({scale})"><g class="fly" style="animation-duration:{duration}s;animation-delay:{delay}s">'
-        f'<path class="flap" d="M2 -1 Q0 -18 -12 -27 Q-16 -12 -8 0Z" fill="{far_wing}"/>'
-        f'<path d="M17 -2 Q8 -8 -6 -3 L-36 5 L-6 4 Q10 7 17 -2Z" fill="{blue}"/>'
-        f'<path d="M14 1 Q6 6 -6 4 L-14 4.6 Q0 1 14 1Z" fill="{gold}"/>'
-        f'<circle cx="16" cy="-3" r="4.6" fill="{blue}"/><path d="M19 -5 Q25 -3 21 3 Q19 1 18 -1Z" fill="#2b2b2e"/>'
-        f'<path class="flap" d="M5 0 Q6 -18 -4 -30 Q-13 -15 -7 1Z" fill="{blue}"/></g></g>'
-    )
+def embed(name):
+    return "data:image/webp;base64," + base64.b64encode((SCENE / f"{name}.webp").read_bytes()).decode()
 
 
 def banner():
+    """3D landscape rendered by scene.py. Its layers drift at different speeds, like a slow camera move."""
     width, height = 880, 280
+    frames, cell = 12, 200
 
     style = motion(
         ".in{animation:rise 900ms cubic-bezier(0.23,1,0.32,1) both} .name{--y:14px} .role{--y:8px;animation-delay:110ms}"
-        ".sun{--y:70px;animation-duration:1800ms} .far{--y:26px;animation-delay:60ms} .mid{--y:36px;animation-delay:110ms}"
-        ".near{--y:46px;animation-delay:150ms}"
-        ".fly{animation:fly 30s linear infinite} .flap{animation:flap .62s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}"
-        ".crown{animation:sway 5s ease-in-out infinite alternate;transform-origin:736px 232px}"
-        ".petal{animation:fall 8s linear infinite both}",
+        ".sun{--y:70px;animation-duration:1800ms} .far{--y:20px;animation-delay:60ms} .mid{--y:28px;animation-delay:100ms}"
+        ".near{--y:36px;animation-delay:130ms} .front{--y:44px;animation-delay:150ms}"
+        ".drift{animation:drift 18s ease-in-out infinite alternate}"
+        ".glow{animation:glow 7s ease-in-out infinite alternate}"
+        f".fly{{animation:fly 34s linear infinite}} .flap{{animation:flap 1s steps({frames}) infinite}}"
+        ".sway{animation:sway 5.5s ease-in-out infinite alternate;transform-origin:737px 256px}"
+        ".petal{animation:fall 9s linear infinite both} .spin{animation:spin 1.9s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}",
         "@keyframes rise{from{opacity:0;transform:translateY(var(--y))}}"
-        "@keyframes fly{from{transform:translate(-800px,6px)}50%{transform:translate(-190px,-8px)}to{transform:translate(500px,8px)}}"
-        "@keyframes flap{from{transform:scaleY(1)}to{transform:scaleY(-.45)}}"
-        "@keyframes sway{from{transform:rotate(-.8deg)}to{transform:rotate(.8deg)}}"
-        "@keyframes fall{0%{opacity:0;transform:none}10%{opacity:1}80%{opacity:1}100%{opacity:0;transform:translate(-46px,96px) rotate(200deg)}}")
+        "@keyframes drift{from{transform:translateX(var(--d))}to{transform:translateX(calc(var(--d) * -1))}}"
+        "@keyframes glow{from{opacity:.72}}"
+        "@keyframes fly{from{transform:translate(-660px,12px)}50%{transform:translate(-40px,-6px)}to{transform:translate(580px,8px)}}"
+        f"@keyframes flap{{to{{transform:translateX(-{frames * cell}px)}}}}"
+        "@keyframes sway{from{transform:rotate(-.45deg)}to{transform:rotate(.45deg)}}"
+        "@keyframes fall{0%{opacity:0;transform:none}8%{opacity:1}35%{transform:translate(-26px,34px)}65%{transform:translate(-22px,70px)}"
+        "86%{opacity:1}100%{opacity:0;transform:translate(-54px,112px)}}"
+        "@keyframes spin{from{transform:rotate(-30deg) scaleY(1)}to{transform:rotate(70deg) scaleY(.35)}}")
 
-    crown = [(736, 112, 34, 0), (704, 128, 28, 1), (768, 126, 30, 1), (684, 146, 20, 0), (790, 146, 21, 0),
-             (722, 142, 27, 2), (754, 146, 26, 0), (742, 92, 22, 2), (712, 106, 19, 0), (766, 102, 19, 2)]
-    petals = [(700, 150, 0), (728, 160, -2.1), (760, 158, -4.3), (784, 152, -6.2), (714, 144, -5.1)]
+    petals = [(700, 150, 0, 1), (728, 158, -1.7, .8), (760, 154, -3.4, 1.1), (786, 150, -5.2, .85), (712, 142, -6.4, .7), (746, 160, -7.7, 1)]
 
     def draw(t):
-        theme_name = "dark" if t["text"] == "#ededec" else "light"
-        c = SCENE[theme_name]
+        theme = "dark" if t is THEMES["dark"] else "light"
+        c = SKY[theme]
+
+        def layer(name, drift, content=""):
+            x, y, w, h = BOXES[f"{theme}-{name}"]
+            return (f'<g class="drift" style="--d:{drift}px"><image x="{x}" y="{y}" width="{w}" height="{h}" '
+                    f'preserveAspectRatio="none" href="{embed(f"{theme}-{name}")}"/>{content}</g>')
+
+        def macaw(x, y, size, delay, beat):
+            return (f'<g class="fly" style="animation-delay:{delay}s"><svg x="{x}" y="{y}" width="{size}" height="{size}" viewBox="0 0 {cell} {cell}">'
+                    f'<use href="#macaw" class="flap" style="animation-duration:{beat}s"/></svg></g>')
+
+        x, y, w, h = BOXES[f"{theme}-tree"]
+        tree = f'<g class="sway"><image x="{x}" y="{y}" width="{w}" height="{h}" preserveAspectRatio="none" href="{embed(f"{theme}-tree")}"/></g>'
+        falling = "".join(
+            f'<g class="petal" style="animation-delay:{delay}s" opacity="0"><ellipse class="spin" style="animation-delay:{delay}s" cx="{px}" cy="{py}" '
+            f'rx="{3 * size:.1f}" ry="{2 * size:.1f}" fill="{c["petal"]}"/></g>' for px, py, delay, size in petals)
+        light, middle, deep = c["sun"]
         return "\n".join([
             style,
-            f'<clipPath id="frame"><rect width="{width}" height="{height}" rx="{RADIUS}"/></clipPath>',
+            f'<defs><clipPath id="frame"><rect width="{width}" height="{height}" rx="{RADIUS}"/></clipPath>'
+            f'<linearGradient id="sky" x2="0" y2="1"><stop stop-color="{c["top"]}"/><stop offset=".72" stop-color="{c["haze"]}"/></linearGradient>'
+            f'<radialGradient id="disc" cy=".1" r=".98"><stop stop-color="{light}"/><stop offset=".5" stop-color="{middle}"/><stop offset="1" stop-color="{deep}"/></radialGradient>'
+            f'<radialGradient id="halo"><stop offset=".28" stop-color="{middle}" stop-opacity=".42"/><stop offset=".55" stop-color="{middle}" stop-opacity=".13"/>'
+            f'<stop offset="1" stop-color="{middle}" stop-opacity="0"/></radialGradient>'
+            f'<linearGradient id="mist" x2="0" y2="1"><stop stop-color="{c["haze"]}" stop-opacity="0"/><stop offset=".3" stop-color="{c["haze"]}" stop-opacity=".06"/>'
+            f'<stop offset=".75" stop-color="{c["haze"]}" stop-opacity=".5"/>'
+            f'<stop offset="1" stop-color="{c["haze"]}" stop-opacity="0"/></linearGradient>'
+            f'<image id="macaw" width="{frames * cell}" height="{cell}" href="{embed(f"{theme}-macaw")}"/></defs>',
             '<g clip-path="url(#frame)">',
-            f'<rect width="{width}" height="{height}" fill="{c["sky"]}"/>',
-            f'<path d="M0 168 Q220 142 440 160 T880 146 V280 H0Z" fill="{c["haze"]}"/>',
-            f'<circle class="in sun" cx="572" cy="152" r="54" fill="{c["sun"]}"/>',
-            f'<path class="in far" d="M0 214 C90 196 150 206 230 198 S380 176 470 192 S640 206 720 188 S840 190 880 182 V340 H0Z" fill="{c["far"]}"/>',
-            f'<path class="in mid" d="M0 236 C120 214 240 232 360 222 S560 204 680 220 S820 216 880 208 V340 H0Z" fill="{c["mid"]}"/>',
-            macaw(540, 44, 1, 30, -13, theme_name), macaw(492, 58, .78, 30, -12.4, theme_name),
-            '<g class="in near">',
-            f'<path d="M0 258 C160 240 300 254 460 246 S740 226 880 238 V340 H0Z" fill="{c["near"]}"/>',
-            '<g class="crown">',
-            f'<path d="M728 246 C733 214 731 196 722 178 L704 152 L709 149 L730 172 L733 130 L739 130 L741 174 L764 148 L769 152 L749 182 C743 200 743 220 748 246Z" fill="{c["trunk"]}"/>',
-            *(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c["bloom"][shade]}"/>' for x, y, r, shade in crown),
-            "</g>",
-            f'<path d="M0 274 C200 260 420 272 600 264 S800 252 880 258 V340 H0Z" fill="{c["ground"]}"/>',
-            *(f'<ellipse class="petal" style="animation-delay:{delay}s" cx="{x}" cy="{y}" rx="3.4" ry="2.2" fill="{c["bloom"][2]}"/>' for x, y, delay in petals),
-            "</g>",
+            f'<rect width="{width}" height="{height}" fill="url(#sky)"/>',
+            '<g class="in sun"><circle class="glow" cx="572" cy="152" r="190" fill="url(#halo)"/><circle cx="572" cy="152" r="54" fill="url(#disc)"/></g>',
+            f'<rect y="112" width="{width}" height="110" fill="url(#mist)"/>',
+            f'<g class="in far">{layer("far", 2)}</g>',
+            f'<g class="in mid">{layer("mid", 4)}</g>',
+            macaw(452, -2, 92, -17, .96), macaw(404, 22, 70, -16.6, .84),
+            f'<g class="in near">{layer("near", 7)}</g>',
+            f'<g class="in front">{layer("ground", 12, tree + falling)}</g>',
             f'<g class="in name">{text(40, 118, "Lucas Lourenço", 56, c["text"], weight=700, spacing="-1.4")}</g>',
             f'<g class="in role">{text(42, 154, "Software engineer. Full stack and AI agents.", 20, c["sub"], weight=500)}</g>',
             "</g>",
