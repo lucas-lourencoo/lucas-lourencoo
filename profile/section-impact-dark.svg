@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 456 30" width="456" height="30" role="img">
+<title>Impact: cat impact.log</title>
+<style>@media (prefers-reduced-motion: no-preference) {.cursor{animation:blink 1.2s steps(1) infinite}}
+@keyframes blink{50%{opacity:0}}</style>
+<text x="0" y="21" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="18" textLength="357.6" xml:space="preserve"><tspan fill="#9092ff">02 </tspan><tspan fill="#b2cf76">lucas@github</tspan><tspan fill="#a09fa7">:</tspan><tspan fill="#9092ff">~</tspan><tspan fill="#a09fa7">$ </tspan><tspan fill="#f2f1ed" font-weight="700">cat impact.log</tspan></text>
+<rect class="cursor" x="362.6" y="5" width="9" height="20" rx="1" fill="#c7ff5e"/>
+</svg>

@@ -1,42 +1,40 @@
 """Design tokens and SVG helpers shared by the profile generators.
 
 Every asset is rendered twice, once per GitHub theme. Text and outlines are
-neutral. Colour comes from six earthy pigments, each with a foreground and a
-quiet tint to sit on.
+neutral. Colour comes from the portfolio's lime and violet, each with a
+foreground and a quiet tint to sit on.
 """
 from html import escape
 from pathlib import Path
 
 OUT = Path(__file__).parent
 
+# Dark values are the portfolio's own tokens (negotech.com.br). The site has no
+# light theme, so the light column darkens lime and violet until they read as text.
 THEMES = {
     "dark": {
-        "text": "#ededec",
-        "muted": "#a1a09a",
-        "line": "#30343a",
-        "track": "#20242a",
-        "paper": "#f1e9dc",
-        "gold": "#d3a954",
-        "clay": ("#d98b6c", "#35241e"),
-        "ochre": ("#d3a954", "#322a1a"),
-        "sage": ("#93b88b", "#212d21"),
-        "slate": ("#8fb0cf", "#1e2a37"),
-        "plum": ("#c096b5", "#30232e"),
-        "teal": ("#7fb3ac", "#1a2c2b"),
+        "text": "#f2f1ed",
+        "muted": "#a09fa7",
+        "line": "#29292f",
+        "surface": "#111113",
+        "track": "#222227",
+        "paper": "#f2f1ed",
+        "accent": "#c7ff5e",  # full strength, for one small detail per image
+        "lime": ("#b2cf76", "#191c14"),
+        "violet": ("#9092ff", "#181824"),
+        "plain": ("#c8c6cd", "#19191d"),
     },
     "light": {
-        "text": "#1c1c1a",
-        "muted": "#63625c",
-        "line": "#dedfe0",
-        "track": "#ebecec",
-        "paper": "#fffdf8",
-        "gold": "#dda63a",  # fills only, too light for text
-        "clay": ("#b4573a", "#f6e2d7"),
-        "ochre": ("#96680f", "#f7eac9"),
-        "sage": ("#4a7a48", "#e0ecdb"),
-        "slate": ("#41678c", "#dce7f1"),
-        "plum": ("#7d4f73", "#f0e1ec"),
-        "teal": ("#33736e", "#d8ebe7"),
+        "text": "#151518",
+        "muted": "#5f5e66",
+        "line": "#dddce1",
+        "surface": "#ffffff",
+        "track": "#ebeaee",
+        "paper": "#ffffff",
+        "accent": "#b4ea4c",  # fills only, too light for text
+        "lime": ("#4f7010", "#eff6dd"),
+        "violet": ("#5153c8", "#ebebfb"),
+        "plain": ("#4b4a52", "#f2f1ed"),
     },
 }
 
@@ -58,12 +56,11 @@ def text(x, y, content, size, fill, *, font=SANS, weight=400, anchor="start", sp
     )
 
 
-def panel(width, height, theme, x=0, y=0):
-    """1px outline, inset by half a pixel so it stays crisp. It has no fill, so the
-    card sits on whatever background the reader's GitHub theme uses."""
+def panel(width, height, theme, filled=True):
+    """1px outline, inset by half a pixel so it stays crisp."""
     return (
-        f'<rect x="{x + .5}" y="{y + .5}" width="{width - 1}" height="{height - 1}" rx="{RADIUS}" '
-        f'fill="none" stroke="{theme["line"]}"/>'
+        f'<rect x=".5" y=".5" width="{width - 1}" height="{height - 1}" rx="{RADIUS}" '
+        f'fill="{theme["surface"] if filled else "none"}" stroke="{theme["line"]}"/>'
     )
 
 

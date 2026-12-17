@@ -28,13 +28,13 @@ def fast_copy(t, ink, tint):
     for label, width in (("Ctrl", 52), ("Shift", 60), ("U", 36)):
         keys.append(rect(x, 89, width, 30, soft, 7)
                     + f'<g class="key">{rect(x, 85, width, 30, t["paper"], 7)}'
-                    + text(x + width / 2, 105, label, 14, "#3a3530", weight=500, anchor="middle") + "</g>")
+                    + text(x + width / 2, 105, label, 14, "#29292f", weight=500, anchor="middle") + "</g>")
         x += width + 8
     return style + rect(60, 28, 292, 38, t["paper"], 19) + \
         rect(80, 37, 226, 20, soft, 4, 'class="sel" opacity=".55"') + \
-        text(84, 52, "github.com/lucas-lourencoo", 14, "#3a3530", font=MONO) + "".join(keys) + \
-        f'<g class="toast">{rect(250, 85, 102, 30, ink, 15)}' + \
-        text(301, 105, "Copied", 14, tint, weight=600, anchor="middle") + "</g>"
+        text(84, 52, "github.com/lucas-lourencoo", 14, "#29292f", font=MONO) + "".join(keys) + \
+        f'<g class="toast">{rect(250, 85, 102, 30, t["accent"], 15)}' + \
+        text(301, 105, "Copied", 14, "#151518", weight=600, anchor="middle") + "</g>"
 
 
 def devroast(t, ink, tint):
@@ -67,13 +67,13 @@ def codbar_printer(t, ink, tint):
         "28%,88%{transform:none;opacity:1}93%{transform:none;opacity:0}94%,100%{transform:translateY(-92px);opacity:0}}")
     bars, x = [], 160
     for i, width in enumerate((3, 2, 5, 2, 3, 6, 2, 4, 2, 5, 3, 2, 6, 2, 3)):
-        bars.append(rect(x, 60, width, 38, "#3a3530"))
+        bars.append(rect(x, 60, width, 38, "#29292f"))
         x += width + (2 if i % 3 else 4)
     return style + '<clipPath id="slot"><rect x="120" y="46" width="172" height="94"/></clipPath>' + \
-        rect(110, 18, 192, 34, t["gold"], 8) + f'<circle cx="284" cy="32" r="3.5" fill="{tint}"/>' + \
-        rect(132, 42, 148, 5, mix(t["gold"], "#000000", .4), 2.5) + \
+        rect(110, 18, 192, 34, ink, 8) + f'<circle cx="284" cy="32" r="3.5" fill="{t["accent"]}"/>' + \
+        rect(132, 42, 148, 5, mix(ink, "#000000", .45), 2.5) + \
         f'<g clip-path="url(#slot)"><g class="label">{rect(146, 40, 120, 86, t["paper"], 3)}{"".join(bars)}' + \
-        text(206, 115, "LOT 0427", 14, "#3a3530", font=MONO, anchor="middle") + "</g></g>" + \
+        text(206, 115, "LOT 0427", 14, "#29292f", font=MONO, anchor="middle") + "</g></g>" + \
         rect(96, 130, 220, 3, soft, 1.5)
 
 
@@ -114,7 +114,7 @@ def peregrino(t, ink, tint):
     """The pilgrim carries the burden towards the lit gate."""
     size = 5
     soft = mix(tint, ink, .28)
-    colors = {"h": t["gold"], "s": "#d9a583", "p": "#8a5a3c", "r": ink, "b": "#a8744f"}
+    colors = {"h": t["accent"], "s": "#d9a583", "p": t["muted"], "r": ink, "b": t["muted"]}
 
     def sprite(rows, top):
         return "".join(rect(x * size, (top + y) * size, size, size, colors[c], 0, 'shape-rendering="crispEdges"')
@@ -126,11 +126,11 @@ def peregrino(t, ink, tint):
         "@keyframes walk{0%{transform:translateX(-150px);opacity:0}5%{opacity:1}86%{opacity:1}93%,100%{transform:translateX(92px);opacity:0}}"
         "@keyframes step{0%{opacity:1}50%{opacity:0}}"
         "@keyframes glow{from{opacity:.35}to{opacity:.75}}")
-    light = t["gold"]
+    light = t["accent"]
     hills = (f'<path d="M0 118 V92 H30 V82 H70 V72 H120 V82 H150 V92 H200 V82 H235 V66 H285 V82 H330 V92 H412 V118Z" '
              f'fill="{soft}" shape-rendering="crispEdges"/>')
     gate = (f'<g class="glow" opacity=".6">{rect(316, 38, 60, 80, light, 0, "fill-opacity=\'.35\'")}</g>'
-            + rect(326, 48, 40, 70, mix(ink, "#1a1418", .45)) + rect(334, 58, 24, 60, light))
+            + rect(326, 48, 40, 70, mix(ink, "#0b0b0d", .45)) + rect(334, 58, 24, 60, light))
     stones = "".join(rect(x, 126, w, 4, soft) for x, w in ((24, 20), (84, 10), (140, 25), (206, 10), (262, 20), (330, 15), (376, 10)))
     return style + hills + gate + rect(0, 118, WIDTH, 22, mix(tint, ink, .14)) + stones + \
         '<g transform="translate(210 63)"><g class="walk">' + sprite(PILGRIM["body"], 0) + \
@@ -140,7 +140,7 @@ def peregrino(t, ink, tint):
 def escala_meod(t, ink, tint):
     """The schedule fills in, one Saturday at a time, around the person who is away."""
     soft = mix(tint, ink, .3)
-    people = [t["teal"][0], t["clay"][0], t["gold"], t["slate"][0], t["plum"][0]]
+    people = [ink, t["violet"][0], mix(tint, t["violet"][0], .5), t["plain"][0], mix(tint, ink, .6)]
     rows = ((0, 1, 2, 3), (4, 0, 3, 1), (2, 3, None, 0))
     cells, starts = [], []
     for column in range(4):

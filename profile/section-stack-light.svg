@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 456 30" width="456" height="30" role="img">
+<title>Stack: cat stack.json</title>
+<style>@media (prefers-reduced-motion: no-preference) {.cursor{animation:blink 1.2s steps(1) infinite}}
+@keyframes blink{50%{opacity:0}}</style>
+<text x="0" y="21" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="18" textLength="357.6" xml:space="preserve"><tspan fill="#5153c8">05 </tspan><tspan fill="#4f7010">lucas@github</tspan><tspan fill="#5f5e66">:</tspan><tspan fill="#5153c8">~</tspan><tspan fill="#5f5e66">$ </tspan><tspan fill="#151518" font-weight="700">cat stack.json</tspan></text>
+<rect class="cursor" x="362.6" y="5" width="9" height="20" rx="1" fill="#b4ea4c"/>
+</svg>

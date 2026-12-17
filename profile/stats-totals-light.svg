@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 412 238" width="412" height="238" role="img">
 <title>Totals. Contributions, last 12 months: 7,182. Contributions since 2019: 10,798. Active days, last 12 months: 263. Longest streak, last 12 months: 15 days. Public repositories: 46</title>
-<rect x="0.5" y="0.5" width="411" height="231" rx="10" fill="none" stroke="#dedfe0"/>
-<text x="24" y="40" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#1c1c1a" text-anchor="start" xml:space="preserve">Totals</text>
-<text x="24" y="76" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#63625c" text-anchor="start" xml:space="preserve">Contributions, last 12 months</text>
-<text x="388" y="76" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#1c1c1a" text-anchor="end" xml:space="preserve">7,182</text>
-<text x="24" y="108" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#63625c" text-anchor="start" xml:space="preserve">Contributions since 2019</text>
-<text x="388" y="108" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#1c1c1a" text-anchor="end" xml:space="preserve">10,798</text>
-<text x="24" y="140" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#63625c" text-anchor="start" xml:space="preserve">Active days, last 12 months</text>
-<text x="388" y="140" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#1c1c1a" text-anchor="end" xml:space="preserve">263</text>
-<text x="24" y="172" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#63625c" text-anchor="start" xml:space="preserve">Longest streak, last 12 months</text>
-<text x="388" y="172" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#1c1c1a" text-anchor="end" xml:space="preserve">15 days</text>
-<text x="24" y="204" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#63625c" text-anchor="start" xml:space="preserve">Public repositories</text>
-<text x="388" y="204" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#1c1c1a" text-anchor="end" xml:space="preserve">46</text>
+<rect x=".5" y=".5" width="411" height="231" rx="10" fill="#ffffff" stroke="#dddce1"/>
+<text x="24" y="40" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="16" font-weight="600" fill="#151518" text-anchor="start" xml:space="preserve">Totals</text>
+<text x="24" y="76" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#5f5e66" text-anchor="start" xml:space="preserve">Contributions, last 12 months</text>
+<text x="388" y="76" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#151518" text-anchor="end" xml:space="preserve">7,182</text>
+<text x="24" y="108" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#5f5e66" text-anchor="start" xml:space="preserve">Contributions since 2019</text>
+<text x="388" y="108" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#151518" text-anchor="end" xml:space="preserve">10,798</text>
+<text x="24" y="140" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#5f5e66" text-anchor="start" xml:space="preserve">Active days, last 12 months</text>
+<text x="388" y="140" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#151518" text-anchor="end" xml:space="preserve">263</text>
+<text x="24" y="172" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#5f5e66" text-anchor="start" xml:space="preserve">Longest streak, last 12 months</text>
+<text x="388" y="172" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#151518" text-anchor="end" xml:space="preserve">15 days</text>
+<text x="24" y="204" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="400" fill="#5f5e66" text-anchor="start" xml:space="preserve">Public repositories</text>
+<text x="388" y="204" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="15" font-weight="600" fill="#151518" text-anchor="end" xml:space="preserve">46</text>
 </svg>

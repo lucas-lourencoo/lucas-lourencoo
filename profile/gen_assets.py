@@ -6,50 +6,62 @@ import art
 from theme import GUTTER, MONO, RADIUS, mix, motion, panel, save, staged, text, wrap
 
 IMPACT = [
-    ("interviews", "clay", "2,500+", "interviews run by Gloria, 100+ more each week"),
-    ("effort", "sage", "30%", "less manual recruiting effort"),
-    ("franchises", "slate", "660+", "franchise units on the card payment system I delivered"),
+    ("interviews", "lime", "2,500+", "interviews run by Gloria, 100+ more each week"),
+    ("effort", "violet", "30%", "less manual recruiting effort"),
+    ("franchises", "plain", "660+", "franchise units on the card payment system I delivered"),
 ]
 
 PROJECTS = [
-    ("fast-copy", "slate", art.fast_copy, "Fast Copy",
+    ("fast-copy", "lime", art.fast_copy, "Fast Copy",
      "Copies the current tab's URL with one shortcut and keeps your last 10. Regex rules trim links per domain.",
      "TypeScript · Manifest V3", None),
-    ("devroast", "clay", art.devroast, "DevRoast",
+    ("devroast", "violet", art.devroast, "DevRoast",
      "Paste your code, get a score and a review that skips the politeness. The 20 lowest scores make the leaderboard.",
      "Next.js · tRPC · Drizzle", None),
-    ("codbar-printer", "ochre", art.codbar_printer, "Codbar Printer",
+    ("codbar-printer", "violet", art.codbar_printer, "Codbar Printer",
      "Reads product and invoice data from Protheus and prints barcode and QR labels.",
      "Java · Swing · SQL Server", None),
-    ("upload-ai", "sage", art.upload_ai, "Upload AI",
+    ("upload-ai", "lime", art.upload_ai, "Upload AI",
      "Extracts audio from a video in the browser, transcribes it and drafts a YouTube title or description. Built during NLW.",
      "React · FFmpeg · OpenAI", None),
-    ("peregrino", "plum", art.peregrino, "O Peregrino",
+    ("peregrino", "violet", art.peregrino, "O Peregrino",
      "Top-down action RPG in 16-bit pixel art, based on The Pilgrim's Progress. Chapter I is playable in greybox.",
      "Godot 4 · GDScript", "Private"),
-    ("escala-meod", "teal", art.escala_meod, "Escala Me'od",
+    ("escala-meod", "lime", art.escala_meod, "Escala Me'od",
      "Members mark the Saturdays they can't serve. The app drafts the worship team's schedule and exports it as PNG or PDF.",
      "Next.js · Supabase", "Private"),
 ]
 
-# Late afternoon in Campo Grande for the light theme, dusk for the dark one.
+SECTIONS = [
+    ("about", "About", "whoami"),
+    ("impact", "Impact", "cat impact.log"),
+    ("projects", "Projects", "ls projects/"),
+    ("progress", "In progress", "git branch --list wip"),
+    ("stack", "Stack", "cat stack.json"),
+    ("activity", "Activity", "git log --stat"),
+    ("contact", "Contact", "./contact.sh"),
+]
+
+# Campo Grande in the portfolio's colours: night in the dark theme, day in the light one.
 SCENE = {
-    "light": {"sky": "#f6e6c8", "haze": "#f1d3ab", "sun": "#e39a6b", "far": "#d9a988", "mid": "#a9ad80", "near": "#6f8a5f",
-              "ground": "#4f6b4a", "trunk": "#5b4334", "bloom": ("#e2b23c", "#d19a24", "#efc861"), "text": "#33261d", "sub": "#6b5040"},
-    "dark": {"sky": "#2a2a3d", "haze": "#4a3a4a", "sun": "#d98b6c", "far": "#5a4354", "mid": "#3f3b4b", "near": "#2c3540",
-             "ground": "#1f2a30", "trunk": "#171a20", "bloom": ("#c99a3a", "#a97e2c", "#dbb45c"), "text": "#f4eadc", "sub": "#cdb9a8"},
+    "dark": {"sky": "#111113", "haze": "#17171f", "sun": "#9092ff", "far": "#2a2a44", "mid": "#212135", "near": "#191925",
+             "ground": "#121219", "trunk": "#3a3a43", "bloom": ("#9ab566", "#7c9452", "#b2cf76"), "wing": "#9092ff", "belly": "#c7ff5e",
+             "text": "#f2f1ed", "sub": "#c8c6cd", "edge": "#29292f"},
+    "light": {"sky": "#f2f1ed", "haze": "#e6e5f3", "sun": "#9092ff", "far": "#cccdf4", "mid": "#a9abea", "near": "#6f71cf",
+              "ground": "#4547a0", "trunk": "#29292f", "bloom": ("#a9cc66", "#8db04f", "#c0dd86"), "wing": "#5153c8", "belly": "#b4ea4c",
+              "text": "#111113", "sub": "#4b4a52", "edge": "#dddce1"},
 }
 
 
-def macaw(x, y, scale, duration, delay, theme_name):
-    blue, gold = ("#3f78a8", "#e0aa35") if theme_name == "light" else ("#7fa9cc", "#d9ad55")
-    far_wing = mix(blue, "#1c2430", .3)
+def macaw(x, y, scale, duration, delay, scene):
+    blue, gold = scene["wing"], scene["belly"]
+    far_wing = mix(blue, "#0b0b0d", .35)
     return (
         f'<g transform="translate({x} {y}) scale({scale})"><g class="fly" style="animation-duration:{duration}s;animation-delay:{delay}s">'
         f'<path class="flap" d="M2 -1 Q0 -18 -12 -27 Q-16 -12 -8 0Z" fill="{far_wing}"/>'
         f'<path d="M17 -2 Q8 -8 -6 -3 L-36 5 L-6 4 Q10 7 17 -2Z" fill="{blue}"/>'
         f'<path d="M14 1 Q6 6 -6 4 L-14 4.6 Q0 1 14 1Z" fill="{gold}"/>'
-        f'<circle cx="16" cy="-3" r="4.6" fill="{blue}"/><path d="M19 -5 Q25 -3 21 3 Q19 1 18 -1Z" fill="#2b2b2e"/>'
+        f'<circle cx="16" cy="-3" r="4.6" fill="{blue}"/><path d="M19 -5 Q25 -3 21 3 Q19 1 18 -1Z" fill="{scene["text"]}"/>'
         f'<path class="flap" d="M5 0 Q6 -18 -4 -30 Q-13 -15 -7 1Z" fill="{blue}"/></g></g>'
     )
 
@@ -75,8 +87,7 @@ def banner():
     petals = [(700, 150, 0), (728, 160, -2.1), (760, 158, -4.3), (784, 152, -6.2), (714, 144, -5.1)]
 
     def draw(t):
-        theme_name = "dark" if t["text"] == "#ededec" else "light"
-        c = SCENE[theme_name]
+        c = SCENE["dark" if t["surface"] == "#111113" else "light"]
         return "\n".join([
             style,
             f'<clipPath id="frame"><rect width="{width}" height="{height}" rx="{RADIUS}"/></clipPath>',
@@ -86,7 +97,7 @@ def banner():
             f'<circle class="in sun" cx="572" cy="152" r="54" fill="{c["sun"]}"/>',
             f'<path class="in far" d="M0 214 C90 196 150 206 230 198 S380 176 470 192 S640 206 720 188 S840 190 880 182 V340 H0Z" fill="{c["far"]}"/>',
             f'<path class="in mid" d="M0 236 C120 214 240 232 360 222 S560 204 680 220 S820 216 880 208 V340 H0Z" fill="{c["mid"]}"/>',
-            macaw(540, 44, 1, 30, -13, theme_name), macaw(492, 58, .78, 30, -12.4, theme_name),
+            macaw(540, 44, 1, 30, -13, c), macaw(492, 58, .78, 30, -12.4, c),
             '<g class="in near">',
             f'<path d="M0 258 C160 240 300 254 460 246 S740 226 880 238 V340 H0Z" fill="{c["near"]}"/>',
             '<g class="crown">',
@@ -94,14 +105,37 @@ def banner():
             *(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c["bloom"][shade]}"/>' for x, y, r, shade in crown),
             "</g>",
             f'<path d="M0 274 C200 260 420 272 600 264 S800 252 880 258 V340 H0Z" fill="{c["ground"]}"/>',
-            *(f'<ellipse class="petal" style="animation-delay:{delay}s" cx="{x}" cy="{y}" rx="3.4" ry="2.2" fill="{c["bloom"][2]}"/>' for x, y, delay in petals),
+            *(f'<ellipse class="petal" style="animation-delay:{delay}s" cx="{x}" cy="{y}" rx="3.4" ry="2.2" fill="{t["accent"]}"/>' for x, y, delay in petals),
             "</g>",
             f'<g class="in name">{text(40, 118, "Lucas Lourenço", 56, c["text"], weight=700, spacing="-1.4")}</g>',
             f'<g class="in role">{text(42, 154, "Software engineer. Full stack and AI agents.", 20, c["sub"], weight=500)}</g>',
             "</g>",
+            f'<rect x=".5" y=".5" width="{width - 1}" height="{height - 1}" rx="{RADIUS}" fill="none" stroke="{c["edge"]}"/>',
         ])
 
     save("banner", width, height, "Lucas Lourenço, software engineer. Full stack and AI agents.", draw)
+
+
+def section(index, slug, name, command):
+    """Section heading drawn as a shell prompt. It is narrow on purpose: the README
+    places it inside an <h2>, so it stays readable on phones and GitHub adds the rule."""
+    width, height, size = 456, 30, 18
+    advance = size * .602  # monospace advance width in SF Mono, Menlo and Consolas, roughly
+    number = f"{index:02d} "
+    prompt = [(number, "violet"), ("lucas@github", "lime"), (":", None), ("~", "violet"), ("$ ", None)]
+
+    def draw(t):
+        spans = "".join(f'<tspan fill="{t[color][0] if color else t["muted"]}">{part}</tspan>' for part, color in prompt)
+        length = (sum(len(part) for part, _ in prompt) + len(command)) * advance
+        return "\n".join([
+            motion(".cursor{animation:blink 1.2s steps(1) infinite}", "@keyframes blink{50%{opacity:0}}"),
+            # textLength pins the width, so the cursor lands right after the command in any font.
+            f'<text x="0" y="21" font-family="{MONO}" font-size="{size}" textLength="{length:.1f}" xml:space="preserve">'
+            f'{spans}<tspan fill="{t["text"]}" font-weight="700">{command}</tspan></text>',
+            f'<rect class="cursor" x="{length + 5:.1f}" y="5" width="9" height="20" rx="1" fill="{t["accent"]}"/>',
+        ])
+
+    save(f"section-{slug}", width, height, f"{name}: {command}", draw)
 
 
 def impact_figure(slug, ink, tint):
@@ -155,12 +189,12 @@ def project(slug, pigment, illustration, name, description, stack, status):
         ink, tint = t[pigment]
         return "\n".join([
             f'<clipPath id="card"><rect x=".5" y=".5" width="{width - 1}" height="{height - 1}" rx="{RADIUS}"/></clipPath>',
-            f'<g clip-path="url(#card)"><rect width="{width}" height="{art.HEIGHT}" fill="{tint}"/>{illustration(t, ink, tint)}</g>',
-            panel(width, height, t),
+            f'<g clip-path="url(#card)"><rect width="{width}" height="{height}" fill="{t["surface"]}"/><rect width="{width}" height="{art.HEIGHT}" fill="{tint}"/>{illustration(t, ink, tint)}</g>',
+            panel(width, height, t, filled=False),
             text(24, 180, name, 20, t["text"], weight=600, spacing="-0.2"),
             text(width - 24, 179, status, 14, t["muted"], anchor="end") if status else "",
             *(text(24, 208 + i * 22, line, 15, t["muted"]) for i, line in enumerate(wrap(description, 49))),
-            text(24, height - 24, stack, 14, ink, font=MONO),
+            text(24, height - 24, stack, 14, t["plain"][0], font=MONO),
         ])
 
     save(f"project-{slug}", width, height + GUTTER, f"{name}. {description} {stack}", draw)
@@ -168,6 +202,8 @@ def project(slug, pigment, illustration, name, description, stack, status):
 
 if __name__ == "__main__":
     banner()
+    for index, heading in enumerate(SECTIONS, 1):
+        section(index, *heading)
     for tile in IMPACT:
         impact(*tile)
     for card in PROJECTS:

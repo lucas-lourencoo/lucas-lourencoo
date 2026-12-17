@@ -16,7 +16,6 @@ from datetime import date, datetime, timezone
 from theme import GUTTER, mix, motion, panel, save, text
 
 LANGUAGE_LIMIT = 5
-LANGUAGE_PIGMENTS = ("slate", "sage", "plum", "teal", "clay")
 
 PROFILE_QUERY = """query($login: String!) {
   user(login: $login) {
@@ -150,7 +149,7 @@ def languages_card(data):
             body.append(text(24, y, name, 15, t["muted"]))
             body.append(f'<rect x="{bar_x}" y="{y - 8}" width="{bar_width}" height="6" rx="3" fill="{t["track"]}"/>')
             body.append(f'<rect x="{bar_x}" y="{y - 8}" width="{max(6, bar_width * share / top_share):.1f}" '
-                        f'height="6" rx="3" fill="{t[LANGUAGE_PIGMENTS[i]][0]}"/>')
+                        f'height="6" rx="3" fill="{t["violet"][0] if i else t["accent"]}"/>')
             body.append(text(width - 24, y, f"{share:.1%}", 15, t["text"], weight=600, anchor="end"))
         return "\n".join(body)
 
@@ -165,7 +164,7 @@ def heatmap(data):
     width, height = 828, 208
 
     def draw(t):
-        shades = [t["track"], *(mix(t["track"], t["sage"][0], amount) for amount in (.35, .58, .8, 1))]
+        shades = [t["track"], *(mix(t["track"], t["accent"], amount) for amount in (.22, .42, .66, .92))]
         # A slow breeze crosses the year from left to right.
         delays = "".join(f".w{i}{{animation-delay:{i * .045:.3f}s}}" for i in range(len(weeks)))
         body = [
