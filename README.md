@@ -68,4 +68,4 @@ Install Fast Copy from the [Chrome Web Store](https://chromewebstore.google.com/
 
 ## <picture><source media="(prefers-color-scheme: dark)" srcset="profile/section-contact-dark.svg"><img src="profile/section-contact-light.svg" width="456" alt="Contact"></picture>
 
-I'm interested in international software engineering roles and teams building AI into real products. Write to me on [LinkedIn](https://www.linkedin.com/in/lucas-lourenco2802/) or by [email](mailto:lucascelestiano@gmail.com).
+Want to talk about AI agents, full stack work or any project here? Write to me on [LinkedIn](https://www.linkedin.com/in/lucas-lourenco2802/) or by [email](mailto:lucascelestiano@gmail.com).
